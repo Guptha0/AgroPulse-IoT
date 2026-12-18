@@ -1,0 +1,632 @@
+{
+  "generated_at_utc": "2026-12-16T14:46:36.464275+00:00",
+  "endpoints": {
+    "fao_land_water": {
+      "url": "https://www.fao.org/land-water/resources/tools/databases/en/",
+      "status": 200
+    },
+    "fao56_chapter6_table12": {
+      "url": "https://www.fao.org/4/X0490E/x0490e0b.htm",
+      "status": 200
+    },
+    "fao56_chapter8_table22_23": {
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "status": 200
+    },
+    "trefle_explore": {
+      "url": "https://trefle.io/explore/species/",
+      "auth_note": "Public HTML active; /api/v1 requires TREFLE_TOKEN"
+    },
+    "openplantbook": {
+      "url": "https://open.plantbook.io/browse-db/",
+      "auth_note": "Public Browse DB active; /api/v1 requires OAuth2 client credentials"
+    }
+  },
+  "crops": [
+    {
+      "id": "tomato",
+      "common_name": "Tomato",
+      "scientific_name": "Solanum lycopersicum",
+      "botanical_family": "Solanaceae",
+      "category": "vegetables",
+      "water_need": "moderate",
+      "life_cycle": "annual",
+      "harvest_days": "65–85 days",
+      "sensor_thresholds": {
+        "start_pct": 45,
+        "stop_pct": 75,
+        "optimal_temp_c": "20°C – 30°C",
+        "optimal_air_humidity_pct": "50% – 70%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 6.8",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": "MS"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.6,
+        "kc_mid": 1.15,
+        "kc_end": 0.8,
+        "depletion_pct": 40,
+        "effective_root_depth_cm": "40 – 70 cm",
+        "fao_table22_max_root_m": "0.7-1.5",
+        "seasonal_water_mm": "400 – 600 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "Tomato",
+          "1.15 2",
+          "0.70-0.90",
+          "0.6"
+        ],
+        "fao_t22_raw": [
+          "Tomato",
+          "0.7-1.5",
+          "0.40"
+        ],
+        "fao_t23_raw": [
+          "Tomato",
+          "0.9-2.5",
+          "9.0",
+          "MS"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/solanum-lycopersicum",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Solanaceae",
+          "image_url": "https://bs.plantnet.org/image/m/400851a79391dbe6f667c66e4bf70299e9921853"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=lycopersicon&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "lycopersicon esculentum",
+            "lycopersicon esculentum mini"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "chili",
+      "common_name": "Chili / Capsicum",
+      "scientific_name": "Capsicum annuum",
+      "botanical_family": "Solanaceae",
+      "category": "vegetables",
+      "water_need": "moderate",
+      "life_cycle": "annual",
+      "harvest_days": "75–95 days",
+      "sensor_thresholds": {
+        "start_pct": 40,
+        "stop_pct": 70,
+        "optimal_temp_c": "20°C – 32°C",
+        "optimal_air_humidity_pct": "50% – 70%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 7.0",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": "MS"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.6,
+        "kc_mid": 1.05,
+        "kc_end": 0.9,
+        "depletion_pct": 30,
+        "effective_root_depth_cm": "35 – 60 cm",
+        "fao_table22_max_root_m": "0.5-1.0",
+        "seasonal_water_mm": "450 – 650 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "Sweet Peppers (bell)",
+          "1.05 2",
+          "0.90",
+          "0.7"
+        ],
+        "fao_t22_raw": [
+          "Sweet Peppers (bell)",
+          "0.5-1.0",
+          "0.30"
+        ],
+        "fao_t23_raw": [
+          "Peppers",
+          "1.5-1.7",
+          "12.0-14.0",
+          "MS"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/capsicum-annuum",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Solanaceae",
+          "image_url": "https://bs.plantnet.org/image/m/5fd5b1c84d4751583ce12cea7cd24d2d1da4fce6"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=capsicum&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "capsicum tango red",
+            "capsicum annuum",
+            "capsicum baccatum",
+            "capsicum bomba yellow red",
+            "capsicum cubana multicolour orange"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "okra",
+      "common_name": "Okra / Bhindi",
+      "scientific_name": "Abelmoschus esculentus",
+      "botanical_family": "Malvaceae",
+      "category": "vegetables",
+      "water_need": "moderate",
+      "life_cycle": "annual",
+      "harvest_days": "50–65 days",
+      "sensor_thresholds": {
+        "start_pct": 45,
+        "stop_pct": 75,
+        "optimal_temp_c": "24°C – 35°C",
+        "optimal_air_humidity_pct": "55% – 75%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 6.8",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": null
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.4,
+        "kc_mid": 1.05,
+        "kc_end": 0.8,
+        "depletion_pct": 45,
+        "effective_root_depth_cm": "40 – 70 cm",
+        "fao_table22_max_root_m": null,
+        "seasonal_water_mm": "400 – 550 mm",
+        "verified_from_fao_live": false,
+        "fao_t12_raw": null,
+        "fao_t22_raw": null,
+        "fao_t23_raw": null
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/abelmoschus-esculentus",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Malvaceae",
+          "image_url": "https://bs.plantnet.org/image/m/af274c68bb5bd0ddd8a5a91821a9f277e5360ce1"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=abelmoschus&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "abelmoschus moschatus",
+            "abelmoschus sagittifolius",
+            "hibiscus coccineus",
+            "abelmoschus esculentus",
+            "abelmoschus esculentus (linn.) moench"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "brinjal",
+      "common_name": "Brinjal / Eggplant",
+      "scientific_name": "Solanum melongena",
+      "botanical_family": "Solanaceae",
+      "category": "vegetables",
+      "water_need": "moderate",
+      "life_cycle": "annual",
+      "harvest_days": "70–90 days",
+      "sensor_thresholds": {
+        "start_pct": 45,
+        "stop_pct": 75,
+        "optimal_temp_c": "22°C – 32°C",
+        "optimal_air_humidity_pct": "55% – 75%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "5.5 – 6.8",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": "MS"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.6,
+        "kc_mid": 1.05,
+        "kc_end": 0.9,
+        "depletion_pct": 45,
+        "effective_root_depth_cm": "40 – 75 cm",
+        "fao_table22_max_root_m": "0.7-1.2",
+        "seasonal_water_mm": "450 – 650 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "Egg Plant",
+          "1.05",
+          "0.90",
+          "0.8"
+        ],
+        "fao_t22_raw": [
+          "Egg Plant",
+          "0.7-1.2",
+          "0.45"
+        ],
+        "fao_t23_raw": [
+          "Egg Plant",
+          "-",
+          "-",
+          "MS"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/solanum-melongena",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Solanaceae",
+          "image_url": "https://bs.plantnet.org/image/m/bead71bbadbe1f20fdd1e7e594c037b527ea1ae7"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=solanum%20melongena&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "solanum melongena"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "cucumber",
+      "common_name": "Cucumber",
+      "scientific_name": "Cucumis sativus",
+      "botanical_family": "Cucurbitaceae",
+      "category": "vegetables",
+      "water_need": "high",
+      "life_cycle": "annual",
+      "harvest_days": "50–70 days",
+      "sensor_thresholds": {
+        "start_pct": 55,
+        "stop_pct": 80,
+        "optimal_temp_c": "20°C – 30°C",
+        "optimal_air_humidity_pct": "60% – 80%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 7.0",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": null
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.6,
+        "kc_mid": 1.0,
+        "kc_end": 0.75,
+        "depletion_pct": 50,
+        "effective_root_depth_cm": "30 – 50 cm",
+        "fao_table22_max_root_m": "0.7-1.2",
+        "seasonal_water_mm": "350 – 550 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "- Fresh Market",
+          "0.6",
+          "1.00 2",
+          "0.75",
+          "0.3"
+        ],
+        "fao_t22_raw": [
+          "- Fresh Market",
+          "0.7-1.2",
+          "0.50"
+        ],
+        "fao_t23_raw": [
+          "c. Vegetables Cucumber Family (Cucurbitaceae)"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/cucumis-sativus",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Cucurbitaceae",
+          "image_url": "https://bs.plantnet.org/image/m/6d90d18a0ca76aa1ff0653e5b29b7b0381006e58"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=cucumis&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "cucumis melo",
+            "cucumber bon odori f1",
+            "cucumis melo var. saccharinus",
+            "galia melon fandango f1 (trf11)",
+            "galia melon pasodoble f1 (tf182)"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "spinach",
+      "common_name": "Spinach & Leafy Greens",
+      "scientific_name": "Spinacia oleracea",
+      "botanical_family": "Amaranthaceae",
+      "category": "leafy",
+      "water_need": "high",
+      "life_cycle": "annual",
+      "harvest_days": "35–50 days",
+      "sensor_thresholds": {
+        "start_pct": 60,
+        "stop_pct": 85,
+        "optimal_temp_c": "15°C – 26°C",
+        "optimal_air_humidity_pct": "60% – 80%",
+        "sunlight_hours": "4–6 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.2 – 7.2",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": "MS"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.7,
+        "kc_mid": 1.0,
+        "kc_end": 0.95,
+        "depletion_pct": 20,
+        "effective_root_depth_cm": "20 – 35 cm",
+        "fao_table22_max_root_m": "0.3-0.5",
+        "seasonal_water_mm": "250 – 400 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "Spinach",
+          "1.00",
+          "0.95",
+          "0.3"
+        ],
+        "fao_t22_raw": [
+          "Spinach",
+          "0.3-0.5",
+          "0.20"
+        ],
+        "fao_t23_raw": [
+          "Spinach",
+          "2.0-3.2",
+          "7.7-16.0",
+          "MS"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/spinacia-oleracea",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Amaranthaceae",
+          "image_url": "https://bs.plantnet.org/image/m/9a94b709c585490a302c614ee638c45f81c35aa2"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=spinacia&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "spinacia oleracea"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "onion",
+      "common_name": "Onion",
+      "scientific_name": "Allium cepa",
+      "botanical_family": "Amaryllidaceae",
+      "category": "vegetables",
+      "water_need": "moderate",
+      "life_cycle": "biennial",
+      "harvest_days": "95–120 days",
+      "sensor_thresholds": {
+        "start_pct": 40,
+        "stop_pct": 65,
+        "optimal_temp_c": "18°C – 28°C",
+        "optimal_air_humidity_pct": "50% – 70%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 7.0",
+        "salinity_tolerance": "low",
+        "fao_salinity_rating": "S"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.7,
+        "kc_mid": 1.05,
+        "kc_end": 0.75,
+        "depletion_pct": 30,
+        "effective_root_depth_cm": "20 – 40 cm",
+        "fao_table22_max_root_m": "0.3-0.6",
+        "seasonal_water_mm": "350 – 550 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "- dry",
+          "1.05",
+          "0.75",
+          "0.4"
+        ],
+        "fao_t22_raw": [
+          "- dry",
+          "0.3-0.6",
+          "0.30"
+        ],
+        "fao_t23_raw": [
+          "Onions",
+          "1.2",
+          "16.0",
+          "S"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/allium-cepa",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Amaryllidaceae",
+          "image_url": "https://bs.plantnet.org/image/m/765fc64cb36caaa4b2e4256926e162f892eb80c5"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=allium&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "allium ampeloprasum l.",
+            "allium amplectens",
+            "allium ascalonicum",
+            "allium caeruleum &#x27;azure&#x27;",
+            "allium cepa"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "banana",
+      "common_name": "Banana",
+      "scientific_name": "Musa acuminata",
+      "botanical_family": "Musaceae",
+      "category": "fruits",
+      "water_need": "high",
+      "life_cycle": "perennial",
+      "harvest_days": "270–330 days",
+      "sensor_thresholds": {
+        "start_pct": 60,
+        "stop_pct": 85,
+        "optimal_temp_c": "22°C – 32°C",
+        "optimal_air_humidity_pct": "65% – 85%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "5.5 – 7.0",
+        "salinity_tolerance": "moderate",
+        "fao_salinity_rating": "MS"
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.5,
+        "kc_mid": 1.1,
+        "kc_end": 1.0,
+        "depletion_pct": 35,
+        "effective_root_depth_cm": "35 – 60 cm",
+        "fao_table22_max_root_m": "0.5-0.9",
+        "seasonal_water_mm": "1200 – 2000 mm",
+        "verified_from_fao_live": true,
+        "fao_t12_raw": [
+          "- 1 st year",
+          "0.50",
+          "1.10",
+          "1.00",
+          "3"
+        ],
+        "fao_t22_raw": [
+          "- 1 st year",
+          "0.5-0.9",
+          "0.35"
+        ],
+        "fao_t23_raw": [
+          "Banana",
+          "-",
+          "-",
+          "MS"
+        ]
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/musa-acuminata",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Musaceae",
+          "image_url": "https://bs.plantnet.org/image/m/5bddd1408cf119599b273500f6e087a1e4a9c028"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=musa&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "heliconia angusta",
+            "heliconia bihai",
+            "musa basjoo",
+            "musella lasiocarpa",
+            "musa spp."
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    },
+    {
+      "id": "papaya",
+      "common_name": "Papaya",
+      "scientific_name": "Carica papaya",
+      "botanical_family": "Caricaceae",
+      "category": "fruits",
+      "water_need": "moderate",
+      "life_cycle": "perennial",
+      "harvest_days": "240–300 days",
+      "sensor_thresholds": {
+        "start_pct": 45,
+        "stop_pct": 70,
+        "optimal_temp_c": "22°C – 33°C",
+        "optimal_air_humidity_pct": "60% – 80%",
+        "sunlight_hours": "6–8 hrs/day",
+        "source": "openplantbook_reference_fallback"
+      },
+      "soil_profile": {
+        "ideal_ph": "6.0 – 6.8",
+        "salinity_tolerance": "low",
+        "fao_salinity_rating": null
+      },
+      "fao56_agronomy": {
+        "kc_ini": 0.5,
+        "kc_mid": 1.0,
+        "kc_end": 0.9,
+        "depletion_pct": 35,
+        "effective_root_depth_cm": "40 – 65 cm",
+        "fao_table22_max_root_m": null,
+        "seasonal_water_mm": "900 – 1400 mm",
+        "verified_from_fao_live": false,
+        "fao_t12_raw": null,
+        "fao_t22_raw": null,
+        "fao_t23_raw": null
+      },
+      "provenance": {
+        "trefle": {
+          "explore_url": "https://trefle.io/explore/species/carica-papaya",
+          "explore_status": 200,
+          "api_status": 401,
+          "family": "Caricaceae",
+          "image_url": "https://bs.plantnet.org/image/m/152edaa919bfdd51786c20312d9babf167d7552a"
+        },
+        "openplantbook": {
+          "browse_url": "https://open.plantbook.io/browse-db/?contain=carica&scope=public",
+          "browse_status": 200,
+          "matched_entries": [
+            "ficus carica",
+            "carica papaya"
+          ],
+          "api_status": 401,
+          "api_sensor_payload": null
+        }
+      }
+    }
+  ]
+}

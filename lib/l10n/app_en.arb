@@ -1,0 +1,1164 @@
+{
+  "@@locale": "en",
+  "appTitle": "AgroPulse IoT",
+  "langEnglish": "English",
+  "langKannada": "ಕನ್ನಡ",
+  "langHindi": "हिन्दी",
+  "langTelugu": "తెలుగు",
+  "selectLanguage": "Select Language",
+  "navHome": "Home",
+  "navGuide": "Plant Guide",
+  "navSettings": "Settings",
+  "navActivityHelp": "Activity & Help",
+  "statusConnected": "Connected",
+  "statusDemo": "Demo Mode",
+  "statusScanning": "Scanning",
+  "statusConnecting": "Connecting",
+  "statusDisconnected": "Offline",
+  "statusError": "Error",
+  "demoToggle": "Demo",
+  "connectBtn": "Connect",
+  "disconnectBtn": "Disconnect",
+  "btConnectChipTitle": "Bluetooth",
+  "btConnectChipSub": "BLE / HC-05",
+  "wifiConnectChipTitle": "Wi-Fi",
+  "wifiConnectChipSub": "ESP32 Hotspot / IP",
+  "connectedViaWifi": "Connected via Wi-Fi • {address}",
+  "@connectedViaWifi": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedViaBluetooth": "Connected via Bluetooth • {name}",
+  "@connectedViaBluetooth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noTelemetryYet": "Waiting for sensor reading...",
+  "updatedLive": "Updated {time} (live)",
+  "@updatedLive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedSecondsAgo": "Updated {time} ({seconds}s ago)",
+  "@updatedSecondsAgo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "staleDataWarning": "Signal delayed (>{seconds}s) — awaiting live reading",
+  "@staleDataWarning": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "simPresetLabel": "Test Scenario:",
+  "presetBalanced": "Healthy Farm",
+  "presetDrySoil": "Dry Soil",
+  "presetEmptyTank": "Empty Tank",
+  "presetWetSoil": "Wet Soil",
+  "btSheetTitle": "Connect via Bluetooth",
+  "btSheetSubtitle": "Supports ESP32 BLE (AgroPulse-ESP32) and Classic HC-05 / HC-06 (9600 baud).",
+  "wifiSheetTitle": "Connect via Wi-Fi (ESP32)",
+  "wifiSheetSubtitle": "Join the greenhouse Wi-Fi hotspot or enter your router IP, then tap Connect Now.",
+  "wifiHotspotCardTitle": "ESP32 Hotspot Defaults",
+  "wifiSsidHint": "Wi-Fi Name (SSID): AgroPulse-AP",
+  "wifiPasswordHint": "Password: 12345678",
+  "wifiConnectNowBtn": "Connect Now",
+  "recentWifiLabel": "RECENT WI-FI ENDPOINTS",
+  "scanBtBtn": "Scan Bluetooth",
+  "stopScanBtn": "Stop",
+  "lastPairedLabel": "LAST BLUETOOTH DEVICE",
+  "bluetoothDevicesCount": "BLUETOOTH DEVICES ({count})",
+  "@bluetoothDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDevicesFoundHint": "Tap \"Scan Bluetooth\" to find AgroPulse-ESP32 or paired HC-05 modules.",
+  "bridgeIpLabel": "Host / IP Address",
+  "bridgePortLabel": "Port",
+  "runOfflineDemoBtn": "Try Offline Demo Without Hardware",
+  "pairedBadge": "PAIRED",
+  "invalidHostPort": "Enter a valid IP address and port (1–65535).",
+  "connectSubtitleDemo": "Practice mode · No hardware needed",
+  "connectSubtitleConnecting": "Connecting to {name}...",
+  "@connectSubtitleConnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectSubtitleScanning": "Looking for nearby Bluetooth devices...",
+  "connectSubtitleOffline": "Choose Bluetooth or Wi-Fi above, or switch Demo ON",
+  "awaitingTitle": "Ready to Monitor Your Farm",
+  "awaitingBody": "Connect via Bluetooth or Wi-Fi hotspot above, or turn on Demo Mode to test pumps and crop settings.",
+  "startDemoBtn": "Start Demo Mode",
+  "heroOfflineTitle": "Controller Not Connected",
+  "heroOfflineSubtitle": "Choose \"Bluetooth\" or \"Wi-Fi\" at the top, or turn on \"Demo\" to see live soil and water levels.",
+  "heroTankEmptyTitle": "Water Tank Empty — Refill Tank First",
+  "heroTankEmptySubtitle": "Irrigation pump is locked safely so the motor does not burn out dry.",
+  "heroIrrigatingTitle": "Soil is Dry — Watering Plant Now",
+  "heroIrrigatingSubtitle": "Irrigation pump is running until soil moisture reaches {stopPct}%.",
+  "@heroIrrigatingSubtitle": {
+    "placeholders": {
+      "stopPct": {
+        "type": "int"
+      }
+    }
+  },
+  "heroDryPausedTitle": "Soil Needs Water — Ready to Irrigate",
+  "heroDryPausedSubtitle": "Moisture is below {startPct}%. Switch to Automatic or turn on the Field Pump below.",
+  "@heroDryPausedSubtitle": {
+    "placeholders": {
+      "startPct": {
+        "type": "int"
+      }
+    }
+  },
+  "heroTankRefillingTitle": "Water Tank Low — Refilling Tank Now",
+  "heroTankRefillingSubtitle": "Tank refill pump is running to keep enough water ready for irrigation.",
+  "heroHealthyTitle": "Soil is Healthy — No Water Needed",
+  "heroHealthySubtitle": "Moisture and water tank are both in a safe range for your crops.",
+  "soilMoistureTitle": "Soil Moisture",
+  "tankLevelTitle": "Water Tank Level",
+  "soilBadgeDry": "Dry · Needs Water",
+  "soilBadgeOptimal": "Healthy",
+  "soilBadgeWet": "Very Wet",
+  "badgeOffline": "Offline",
+  "tankBadgeEmpty": "Empty",
+  "tankBadgeLow": "Low",
+  "tankBadgeMedium": "Medium",
+  "tankBadgeFull": "Full",
+  "idealRangeLabel": "Target: {start}%–{stop}%",
+  "@idealRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "stop": {
+        "type": "int"
+      }
+    }
+  },
+  "refillTriggerLabel": "Auto refill < {low}",
+  "@refillTriggerLabel": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      }
+    }
+  },
+  "refillingBadge": "REFILLING",
+  "calibratedSoilLabel": "SOIL WATER %",
+  "technicalDetailsTitle": "Technical Details (Sensor Raw Values)",
+  "soilRawLabel": "Soil Sensor Raw (A0)",
+  "tankRawLabel": "Tank Sensor Raw (A1)",
+  "hysteresisBandLabel": "Auto Watering Range",
+  "dryRunFloorLabel": "Dry-Run Safety Cutoff",
+  "relayPin1Label": "Irrigation Relay Pin",
+  "relayPin2Label": "Tank Refill Relay Pin",
+  "pumpControlTitle": "Water Pump Controls",
+  "modeAutoLabel": "Automatic",
+  "modeAutoSub": "Auto watering by sensor",
+  "modeManualLabel": "Manual",
+  "modeManualSub": "You turn ON / OFF",
+  "modeBadgeAuto": "AUTO MODE",
+  "modeBadgeManual": "MANUAL CONTROL",
+  "pump1Title": "Field Irrigation Pump",
+  "pump1SubAuto": "Turns ON below {start}% · OFF at {stop}%",
+  "@pump1SubAuto": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "stop": {
+        "type": "int"
+      }
+    }
+  },
+  "pump1SubManual": "Tap button below to water crops now",
+  "pump1SubLocked": "Locked: Tank is empty — refill tank first",
+  "pump2Title": "Tank Refill Pump",
+  "pump2SubAuto": "Auto refills when tank drops low",
+  "pump2SubManual": "Tap button below to fill storage tank",
+  "turnOnWatering": "Start Watering",
+  "turnOffWatering": "Stop Watering",
+  "turnOnRefill": "Start Tank Refill",
+  "turnOffRefill": "Stop Tank Refill",
+  "pumpRunning": "ON",
+  "pumpStopped": "OFF",
+  "pumpLocked": "LOCKED",
+  "dryRunBannerTitle": "DRY-RUN PROTECTION ACTIVE",
+  "dryRunBannerBody": "Water tank is EMPTY (Raw: {raw} <= 100). Field Irrigation Pump is locked out safely to prevent dry motor damage.",
+  "@dryRunBannerBody": {
+    "placeholders": {
+      "raw": {
+        "type": "int"
+      }
+    }
+  },
+  "toastConnectFirst": "Connect your device or turn on Demo Mode first.",
+  "toastDryRunLocked": "Safety Lock: Water tank is EMPTY! Refill the tank before starting irrigation.",
+  "toastSwitchToManual": "Switch to Manual mode above to turn pumps ON or OFF yourself.",
+  "guideTitle": "Irrigated Crop Guide",
+  "guideSubtitle": "Tap any food crop to open full watering schedule, soil care, and disease prevention.",
+  "searchCropHint": "Search irrigated crop or disease...",
+  "catAll": "All Crops",
+  "catVegetables": "Vegetables",
+  "catLeafy": "Leafy Greens",
+  "catFruits": "Fruit / Orchard Crops",
+  "waterNeedHigh": "High Water",
+  "waterNeedModerate": "Moderate Water",
+  "noCropsMatched": "No crops match your search.",
+  "cropThresholdsApplied": "Applied {crop} thresholds ({start}%–{stop}%).",
+  "@cropThresholdsApplied": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "start": {
+        "type": "int"
+      },
+      "stop": {
+        "type": "int"
+      }
+    }
+  },
+  "detailAutoApplyTitle": "Target Soil Moisture & Auto-Apply",
+  "detailCriticalDryLabel": "Start Pump Below",
+  "detailStopTargetLabel": "Stop Pump At",
+  "applyToControllerBtn": "Apply to My Controller",
+  "detailScheduleTitle": "Irrigation Schedule & Method",
+  "detailBestTimeLabel": "Best Time to Water",
+  "detailSeedlingStage": "Seedling Stage",
+  "detailFloweringStage": "Flowering Stage",
+  "detailFruitingStage": "Fruiting / Harvest Stage",
+  "detailMethodLabel": "Recommended Method",
+  "detailSoilCareTitle": "Soil & Nutrient Care",
+  "detailSoilDrainageLabel": "Soil & Drainage",
+  "detailMulchLabel": "Mulching to Retain Moisture",
+  "detailNutrientsLabel": "Organic & NPK Feeding",
+  "detailDiseasesTitle": "Common Diseases & Prevention",
+  "symptomsLabel": "Early Visual Symptoms",
+  "detailCauseLabel": "Moisture / Watering Cause",
+  "detailPreventionLabel": "Prevention & Treatment",
+  "cropTomatoName": "Tomato",
+  "cropTomatoBestTime": "Early morning (6:00–8:30 AM) so leaves stay dry by midday",
+  "cropTomatoSeedling": "Light root-zone watering every 1–2 days",
+  "cropTomatoFlowering": "Steady irrigation every 2 days; avoid moisture stress",
+  "cropTomatoFruiting": "Consistent watering every 1–2 days to prevent fruit cracking",
+  "cropTomatoMethod": "Inline drip irrigation at root zone; never overhead spray",
+  "cropTomatoSoil": "Well-drained loamy soil (pH 6.0–6.8); raised beds prevent root rot",
+  "cropTomatoMulch": "Apply 5 cm dry straw or black silver mulch to cut evaporation by 40%",
+  "cropTomatoNutrients": "Vermicompost at planting + calcium/potash top-dress at fruiting",
+  "cropTomatoD1Name": "Early Blight (Alternaria)",
+  "cropTomatoD1Symptoms": "Dark brown bull's-eye ring spots on lower older leaves turning yellow",
+  "cropTomatoD1Cause": "Evening foliage wetting and splash from bare soil during flood watering",
+  "cropTomatoD1Remedy": "Prune bottom leaves, switch strictly to morning drip, spray neem oil (3 ml/L) or copper oxychloride",
+  "cropTomatoD2Name": "Blossom End Rot",
+  "cropTomatoD2Symptoms": "Leathery black sunken patch at the bottom blossom end of green/ripening fruit",
+  "cropTomatoD2Cause": "Sharp dry-to-wet moisture swings blocking calcium uptake to developing fruit",
+  "cropTomatoD2Remedy": "Keep steady 45–75% moisture via automatic sensor hysteresis and supplement calcium nitrate",
+  "cropChiliName": "Chili / Capsicum",
+  "cropChiliBestTime": "Morning (6:30–9:00 AM)",
+  "cropChiliSeedling": "Light watering every 2 days; keep top soil moist, never soggy",
+  "cropChiliFlowering": "Moderate irrigation every 2–3 days; mild stress aids fruit set",
+  "cropChiliFruiting": "Regular drip every 2 days during pod sizing",
+  "cropChiliMethod": "Drip emitters or shallow furrow beside ridge (avoid stem collar flooding)",
+  "cropChiliSoil": "Sandy-loam raised bed with fast drainage; intolerant of standing water",
+  "cropChiliMulch": "Organic dry leaf or paddy straw mulch keeps roots cool in summer",
+  "cropChiliNutrients": "FYM compost + neem cake base; balanced NPK 19:19:19 weekly fertigation",
+  "cropChiliD1Name": "Phytophthora Root & Collar Rot",
+  "cropChiliD1Symptoms": "Sudden whole-plant wilting while leaves remain green; dark water-soaked stem base",
+  "cropChiliD1Cause": "Over-irrigation (>75% moisture) and stagnant water around root collar",
+  "cropChiliD1Remedy": "Enforce 38–70% moisture cutoff, drain beds, drench root zone with Trichoderma viride",
+  "cropChiliD2Name": "Leaf Curl & Thrips/Mite Complex",
+  "cropChiliD2Symptoms": "Upward boat-shaped curling or crinkling of tender top leaves and stunted shoots",
+  "cropChiliD2Cause": "Prolonged dry soil stress (<30%) weakens plant sap and triggers mite buildup",
+  "cropChiliD2Remedy": "Maintain steady moisture, apply neem seed kernel extract (5%) or spinosad/wettable sulfur",
+  "cropOkraName": "Okra (Bhindi)",
+  "cropOkraBestTime": "Early morning (6:00–8:30 AM)",
+  "cropOkraSeedling": "Every 3 days until seedlings reach 15 cm height",
+  "cropOkraFlowering": "Every 2–3 days as flower buds open",
+  "cropOkraFruiting": "Every 2 days during continuous pod harvest",
+  "cropOkraMethod": "Drip line along crop row or alternate-furrow irrigation",
+  "cropOkraSoil": "Fertile sandy-loam to clay-loam with good drainage (pH 6.0–7.5)",
+  "cropOkraMulch": "Rice husk or dried grass mulch between rows preserves root moisture",
+  "cropOkraNutrients": "Compost + Azospirillum at sowing; nitrogen split dose at 30 days",
+  "cropOkraD1Name": "Powdery Mildew",
+  "cropOkraD1Symptoms": "White flour-like patches coating upper and lower surfaces of older leaves",
+  "cropOkraD1Cause": "High greenhouse humidity combined with stagnant damp soil",
+  "cropOkraD1Remedy": "Keep 40–70% moisture, improve spacing/airflow, spray sour buttermilk or wettable sulfur (2 g/L)",
+  "cropOkraD2Name": "Yellow Vein Mosaic & Wilt",
+  "cropOkraD2Symptoms": "Bright yellow network of veins with dwarfed pale pods and slow growth",
+  "cropOkraD2Cause": "Irregular moisture stress plus whitefly pressure in warm dry spells",
+  "cropOkraD2Remedy": "Rogue infected plants early, keep steady irrigation, use yellow sticky traps and neem oil",
+  "cropBrinjalName": "Brinjal (Eggplant)",
+  "cropBrinjalBestTime": "Morning (6:00–9:00 AM)",
+  "cropBrinjalSeedling": "Every 2–3 days for 2 weeks after transplanting",
+  "cropBrinjalFlowering": "Every 2 days to prevent flower drop",
+  "cropBrinjalFruiting": "Consistent moisture every 2 days for glossy, non-bitter fruits",
+  "cropBrinjalMethod": "Drip irrigation at base or ridge-and-furrow avoiding stem contact",
+  "cropBrinjalSoil": "Deep well-drained loamy soil; avoid heavy clay basins",
+  "cropBrinjalMulch": "Straw mulch reduces soil splash and stabilizes soil temperature",
+  "cropBrinjalNutrients": "Well-rotted compost + wood ash/potash during fruiting flushes",
+  "cropBrinjalD1Name": "Bacterial Wilt",
+  "cropBrinjalD1Symptoms": "Sudden drooping of green leaves without yellowing; white ooze in stem water test",
+  "cropBrinjalD1Cause": "Warm waterlogged soil (>75%) allows soil bacteria to invade roots fast",
+  "cropBrinjalD1Remedy": "Keep 42–72% moisture, apply Pseudomonas fluorescens/Trichoderma, remove wilted plants immediately",
+  "cropBrinjalD2Name": "Phomopsis Blight & Fruit Rot",
+  "cropBrinjalD2Symptoms": "Circular grey-brown leaf lesions and sunken pale-brown fruit rot",
+  "cropBrinjalD2Cause": "Heavy splashing irrigation wetting lower fruits and stems",
+  "cropBrinjalD2Remedy": "Use drip irrigation only, stake heavy branches off soil, apply bio-fungicide or copper spray",
+  "cropCucumberName": "Cucumber",
+  "cropCucumberBestTime": "Early morning (never leave foliage wet overnight)",
+  "cropCucumberSeedling": "Light daily or alternate-day drip for shallow roots",
+  "cropCucumberFlowering": "Daily moderate drip; pollination fails under dry stress",
+  "cropCucumberFruiting": "Daily irrigation because fruits are 95% water and bitter if dry",
+  "cropCucumberMethod": "Drip tape along trellis base with gentle flow",
+  "cropCucumberSoil": "Light, humus-rich, fast-draining sandy loam on raised beds",
+  "cropCucumberMulch": "Silver-black plastic or clean straw mulch prevents soil-borne fruit rot",
+  "cropCucumberNutrients": "Rich compost + weekly liquid seaweed or 19:19:19 + potassium boost",
+  "cropCucumberD1Name": "Downy Mildew",
+  "cropCucumberD1Symptoms": "Angular yellow mosaic patches bounded by leaf veins with grey-purple fuzz underneath",
+  "cropCucumberD1Cause": "Nighttime leaf wetness and stagnant greenhouse humidity above 80%",
+  "cropCucumberD1Remedy": "Irrigate early morning only (50–80%), open greenhouse vents, spray potassium bicarbonate or neem",
+  "cropCucumberD2Name": "Pythium Root & Cottony Leak",
+  "cropCucumberD2Symptoms": "Water-soaked collapsing vines at soil line or white cottony mold on touching fruits",
+  "cropCucumberD2Cause": "Over-saturated soggy beds (>85%) with poor drainage",
+  "cropCucumberD2Remedy": "Trellis vines vertically, keep moisture <=80%, drench soil with Trichoderma harzianum",
+  "cropSpinachName": "Spinach & Leafy Greens",
+  "cropSpinachBestTime": "Early morning (6:00–8:00 AM)",
+  "cropSpinachSeedling": "Gentle daily mist or light drip to prevent crusting",
+  "cropSpinachFlowering": "Consistent light watering every 1–2 days to prevent early bolting",
+  "cropSpinachFruiting": "Light morning irrigation before harvest keeps leaves crisp",
+  "cropSpinachMethod": "Micro-sprinkler in morning or closely spaced drip lines",
+  "cropSpinachSoil": "Loose, fertile silt-loam with rapid surface drainage",
+  "cropSpinachMulch": "Fine compost top-dressing retains shallow surface moisture",
+  "cropSpinachNutrients": "Nitrogen-rich vermicompost or cow-dung slurry every 15 days",
+  "cropSpinachD1Name": "Damping Off & Pythium Root Rot",
+  "cropSpinachD1Symptoms": "Young seedlings pinch and fall over at soil line with slimy brown stems",
+  "cropSpinachD1Cause": "Standing surface water and cool soggy beds (>85%)",
+  "cropSpinachD1Remedy": "Stop watering at 80%, thin crowded seedlings for airflow, apply Trichoderma bio-agent",
+  "cropSpinachD2Name": "Cercospora Leaf Spot",
+  "cropSpinachD2Symptoms": "Small circular light-tan spots with dark margins ruining market leaf quality",
+  "cropSpinachD2Cause": "Late afternoon sprinkling keeping tender leaves damp overnight",
+  "cropSpinachD2Remedy": "Water strictly in early morning (55–80% band) and spray diluted compost tea or neem",
+  "cropOnionName": "Onion",
+  "cropOnionBestTime": "Morning (6:30–9:00 AM)",
+  "cropOnionSeedling": "Light watering every 2–3 days for shallow fibrous roots",
+  "cropOnionFlowering": "Steady irrigation every 3 days during vegetative leaf & bulb growth",
+  "cropOnionFruiting": "Reduce watering as tops fall over (stop 10 days before harvest)",
+  "cropOnionMethod": "Drip tape or narrow raised-bed micro-sprinkler (early stage)",
+  "cropOnionSoil": "Friable sandy-loam without hardpan; zero waterlogging tolerance",
+  "cropOnionMulch": "Chopped straw keeps shallow roots cool and suppresses weeds",
+  "cropOnionNutrients": "Sulfur-enriched compost + balanced NPK early; stop nitrogen at bulb maturity",
+  "cropOnionD1Name": "Purple Blotch (Alternaria)",
+  "cropOnionD1Symptoms": "Water-soaked sunken lesions on leaves turning purple with yellow halos",
+  "cropOnionD1Cause": "Persistent dew/overhead watering combined with soggy beds (>75%)",
+  "cropOnionD1Remedy": "Keep 45–70% moisture via drip, avoid late evening watering, spray neem or copper fungicide",
+  "cropOnionD2Name": "Basal Bulb Rot",
+  "cropOnionD2Symptoms": "Yellowing leaf tips dying back and soft watery rot at bulb base",
+  "cropOnionD2Cause": "Wet soil late in bulb maturity (>70%) encourages Fusarium rot",
+  "cropOnionD2Remedy": "Lower stop threshold during bulb curing, improve bed drainage, treat with Trichoderma",
+  "cropBananaName": "Banana",
+  "cropBananaBestTime": "Morning (6:00–10:00 AM)",
+  "cropBananaSeedling": "Every 2 days around sucker base during root establishment",
+  "cropBananaFlowering": "High steady drip daily/alternate-day during shooting",
+  "cropBananaFruiting": "Regular heavy drip every 1–2 days for full bunch filling",
+  "cropBananaMethod": "Ring-basin drip irrigation (2 emitters per plant)",
+  "cropBananaSoil": "Deep, rich loamy soil with 1 m drainage depth (zero water stagnation)",
+  "cropBananaMulch": "Thick banana trash & dried leaf mulch preserves high soil moisture",
+  "cropBananaNutrients": "Heavy feeder: FYM + potash (MOP/wood ash) and bio-fertilizer",
+  "cropBananaD1Name": "Panama Wilt (Fusarium)",
+  "cropBananaD1Symptoms": "Oldest lower leaves turn bright yellow from margin inward and snap at petiole",
+  "cropBananaD1Cause": "Acidic poorly drained basins with stagnant water (>85%)",
+  "cropBananaD1Remedy": "Keep 55–80% drip moisture without flooding, apply lime + Trichoderma + Pseudomonas",
+  "cropBananaD2Name": "Sigatoka Leaf Spot",
+  "cropBananaD2Symptoms": "Pale yellow streaks on upper leaves turning dark brown/black dead patches",
+  "cropBananaD2Cause": "High canopy humidity and dense unpruned suckers with wet soil",
+  "cropBananaD2Remedy": "De-sucker excess shoots, remove badly spotted leaves, improve basin drainage",
+  "cropPapayaName": "Papaya",
+  "cropPapayaBestTime": "Early morning (6:00–8:30 AM)",
+  "cropPapayaSeedling": "Light watering every 2–3 days away from main stem",
+  "cropPapayaFlowering": "Steady moderate drip every 2–3 days to prevent flower drop",
+  "cropPapayaFruiting": "Every 2 days in summer; reduce by half in cool or rainy weather",
+  "cropPapayaMethod": "Double-ring drip placed 30–45 cm away from trunk collar",
+  "cropPapayaSoil": "Very well-drained sandy-loam; even 24h waterlogging can kill roots",
+  "cropPapayaMulch": "Ring mulch 15 cm outside trunk (never pile wet mulch against bark)",
+  "cropPapayaNutrients": "Compost + boron/zinc micronutrients + potash for sweet fruit set",
+  "cropPapayaD1Name": "Collar & Root Rot (Pythium)",
+  "cropPapayaD1Symptoms": "Water-soaked spongy bark rot at soil line, yellowing leaves, and trunk toppling",
+  "cropPapayaD1Cause": "Water pooling around stem collar (>72% moisture) during flood irrigation",
+  "cropPapayaD1Remedy": "Keep strict 45–70% drip band 30 cm off trunk, mound soil for runoff, drench Bordeaux/Trichoderma",
+  "cropPapayaD2Name": "Powdery Mildew",
+  "cropPapayaD2Symptoms": "White powdery patches on leaf undersides causing premature leaf drop",
+  "cropPapayaD2Cause": "Humid microclimate under dense canopy with frequent overhead misting",
+  "cropPapayaD2Remedy": "Water roots only, prune dying lower petioles, spray wettable sulfur (2 g/L) or neem oil",
+  "settingsCropPresetsTitle": "Quick Crop Presets",
+  "settingsCropPresetsSub": "Tap an irrigated crop to set ideal start and stop watering levels.",
+  "settingsIrrigationTitle": "Automatic Watering Levels",
+  "settingsIrrigationSub": "Set when the field pump turns ON and turns OFF.",
+  "soilStartLabel": "Start Watering Below",
+  "soilStopLabel": "Stop Watering At",
+  "settingsTankTitle": "Water Tank Refill Levels",
+  "settingsTankSub": "Controls when the tank refill pump turns ON and stops.",
+  "tankLowLabel": "Start Refill Below",
+  "tankFullLabel": "Stop Refill At",
+  "safetyFloorNote": "Safety rule: Tank raw <= 100 always locks out irrigation pump.",
+  "settingsCalibrationTitle": "Sensor Calibration (Raw Values)",
+  "settingsCalibrationSub": "Advanced setup: adjust raw sensor numbers only when replacing your soil probe.",
+  "dryRawLabel": "Dry Air Reading (0%)",
+  "wetRawLabel": "Submerged in Water (100%)",
+  "liveCalPreview": "Current sensor raw {raw} = {pct}% with these numbers",
+  "@liveCalPreview": {
+    "placeholders": {
+      "raw": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "serialPayloadPreview": "COMMAND SENT TO DEVICE",
+  "resetDefaultsBtn": "Reset Defaults",
+  "saveAndSyncBtn": "Save & Send to Device",
+  "saveAndSyncUnsavedBtn": "Save & Send to Device *",
+  "savedLocallyNote": "Saved on phone. Connect your device to send settings.",
+  "syncedSuccessNote": "Settings saved and sent to your greenhouse device!",
+  "defaultsRestoredNote": "Default numbers restored. Tap \"Save & Send to Device\" to apply.",
+  "errSoilStartRange": "Start Watering % must be between 5% and 90%.",
+  "errSoilStopRange": "Stop Watering % must be between 10% and 98%.",
+  "errSoilHysteresis": "Stop Watering % must be at least 5% higher than Start %.",
+  "errDryRawRange": "Dry Raw value must be between 100 and 1023.",
+  "errWetRawRange": "Wet Raw value must be between 0 and 900.",
+  "errCalSpan": "Dry Raw and Wet Raw must differ by at least 50.",
+  "errTankLowRange": "Tank Low Limit must stay above 100 (101–850).",
+  "errTankFullGap": "Tank Full Limit must exceed Tank Low Limit by at least 40.",
+  "activityTabLabel": "History",
+  "checklistTabLabel": "Hardware Checklist",
+  "clearBtn": "Clear",
+  "noActivityYet": "No pump events recorded yet.",
+  "waitingSerialFrames": "Waiting for 9600-baud serial messages...",
+  "sendSerialHint": "Type command (e.g. MODE:MANUAL)",
+  "txBtn": "Send",
+  "filterAll": "All",
+  "filterRx": "Incoming",
+  "filterTx": "Sent",
+  "liveScroll": "Live",
+  "pausedScroll": "Paused",
+  "serialMonitorTitle": "Raw Serial Monitor (Technical Debug)",
+  "checklistHeader": "Hardware & Safety Verification Checklist",
+  "checklistSub": "Check each protection item before powering your pumps so the Uno and ESP32 stay safe.",
+  "checklistProgress": "{done} of {total} safety checks verified",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wiringDiagramTitle": "Quick Pin & Power Summary",
+  "wiringUnoToEsp": "Uno D11 (TX, 5V) -> 1kΩ -> ESP32 GPIO16 (RX2) -> 2kΩ -> GND | Uno D10 <- ESP32 GPIO17",
+  "wiringRelays": "Relay 1 (Irrigation): Uno D7 (Active-LOW) | Relay 2 (Refill): Uno D8 (Active-LOW)",
+  "wiringSensors": "Soil Sensor: A0 | Tank Sensor: A1 | OLED (0x3C): A4 (SDA), A5 (SCL) | Buttons: D2, D3",
+  "chkLevelShifterTitle": "1kΩ + 2kΩ Voltage Divider on Uno TX -> ESP32 RX2",
+  "chkLevelShifterDesc": "Steps Uno 5V TX (D11) down to 3.3V before ESP32 GPIO16 so the ESP32 UART pin is never damaged.",
+  "chkFlybackTitle": "1N4007 Flyback Diodes & Pump Capacitors",
+  "chkFlybackDesc": "Place a 1N4007 diode (stripe to +) plus 100–470µF electrolytic & 0.1µF ceramic capacitors across each DC pump to stop voltage spikes from resetting the Uno or freezing the OLED.",
+  "chkExternalPowerTitle": "Dedicated Pump Supply & Relay JD-VCC Isolation",
+  "chkExternalPowerDesc": "Power pumps and relay coils from a separate 5V–12V supply (never Uno 5V pin), remove JD-VCC jumper for isolation, and tie GND cleanly.",
+  "chkWaterproofTitle": "Waterproof Sensor Electronics & Probe Tips",
+  "chkWaterproofDesc": "Seal the exposed top circuit board of the capacitive soil sensor (A0) with heat-shrink or conformal coating against greenhouse moisture.",
+  "chkManualButtonsTitle": "Physical Field Override Buttons (D2 & D3) Verified",
+  "chkManualButtonsDesc": "Optional tactile buttons wired to D2 (Pump 1 toggle) and D3 (short: Pump 2, hold 1.5s: AUTO) with GND allow manual farm control even without your phone.",
+  "actInitialized": "App ready. Connect Bluetooth or Wi-Fi, or enable Demo Mode.",
+  "actDemoStarted": "Demo Mode started (simulated farm hardware).",
+  "actDemoStopped": "Demo Mode stopped.",
+  "actConnected": "Connected to {name} ({baud} baud).",
+  "@actConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "baud": {
+        "type": "int"
+      }
+    }
+  },
+  "actConnecting": "Connecting to {name}...",
+  "@actConnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actDisconnected": "Disconnected from controller.",
+  "actPump1On": "Field Irrigation Pump turned ON (Soil: {soilPct}%)",
+  "@actPump1On": {
+    "placeholders": {
+      "soilPct": {
+        "type": "int"
+      }
+    }
+  },
+  "actPump1Off": "Field Irrigation Pump turned OFF (Soil: {soilPct}%)",
+  "@actPump1Off": {
+    "placeholders": {
+      "soilPct": {
+        "type": "int"
+      }
+    }
+  },
+  "actPump2On": "Tank Refill Pump turned ON (Tank Raw: {tankRaw})",
+  "@actPump2On": {
+    "placeholders": {
+      "tankRaw": {
+        "type": "int"
+      }
+    }
+  },
+  "actPump2Off": "Tank Refill Pump turned OFF (Tank Raw: {tankRaw})",
+  "@actPump2Off": {
+    "placeholders": {
+      "tankRaw": {
+        "type": "int"
+      }
+    }
+  },
+  "actDryRunLocked": "SAFETY LOCK: Water tank EMPTY (Raw: {tankRaw}) — Irrigation pump stopped.",
+  "@actDryRunLocked": {
+    "placeholders": {
+      "tankRaw": {
+        "type": "int"
+      }
+    }
+  },
+  "actDryRunCleared": "Water tank refilled (Raw: {tankRaw}) — Dry-run lock cleared.",
+  "@actDryRunCleared": {
+    "placeholders": {
+      "tankRaw": {
+        "type": "int"
+      }
+    }
+  },
+  "actModeChanged": "Control mode switched to {mode}.",
+  "@actModeChanged": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "actThresholdsSynced": "Synced watering limits (Soil {start}%–{stop}%, Tank {low}–{full}).",
+  "@actThresholdsSynced": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "stop": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "full": {
+        "type": "int"
+      }
+    }
+  },
+  "actThresholdsSavedLocal": "Saved watering limits on phone (connect device to sync).",
+  "actBlockedPump1": "Blocked irrigation start: Water tank is EMPTY (<= 100).",
+  "actAckCfg": "Device confirmed: Watering thresholds saved to memory.",
+  "actAckCal": "Device confirmed: Sensor calibration saved to memory.",
+  "actAckMode": "Device confirmed: Switched to {mode} mode.",
+  "@actAckMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "actAckPump": "Device confirmed: {detail}",
+  "@actAckPump": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "actControllerErr": "Device warning: {code}",
+  "@actControllerErr": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "actStaleCleared": "No live reading for over 4 seconds — cleared old numbers.",
+  "actScenarioApplied": "Test scenario applied: {label}",
+  "@actScenarioApplied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "detailBotanicalTitle": "Botanical & Soil Taxonomy",
+  "detailScientificLabel": "Scientific Name",
+  "detailFamilyLabel": "Botanical Family",
+  "detailLifeCycleLabel": "Life Cycle",
+  "detailHarvestLabel": "Harvest Cycle",
+  "lifeCycleAnnual": "Annual",
+  "lifeCycleBiennial": "Biennial Crop",
+  "lifeCyclePerennial": "Perennial",
+  "harvestDaysFormat": "{days} days",
+  "@harvestDaysFormat": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEnvSoilTitle": "Environment & Soil Probe Guide",
+  "detailMoistureTargetMetric": "Soil Moisture",
+  "detailProbeDepthMetric": "Probe Depth",
+  "detailTempRangeMetric": "Optimal Temp",
+  "detailAirHumidityMetric": "Air Humidity",
+  "detailIdealPhMetric": "Ideal Soil pH",
+  "detailTextureSalinityMetric": "Soil & Salinity",
+  "detailSunlightMetric": "Daily Sunlight",
+  "sunlightHoursFormat": "{hours} hrs/day",
+  "@sunlightHoursFormat": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "salinityLow": "Low Salt Tol.",
+  "salinityModerate": "Mod. Salt Tol.",
+  "salinityHigh": "High Salt Tol.",
+  "detailFaoScheduleTitle": "FAO-56 Stage Irrigation Table",
+  "detailSeasonalWaterLabel": "Seasonal Water",
+  "detailDepletionFactorLabel": "Depletion Trigger (p)",
+  "depletionTriggerValue": "{pct}% TAW limit",
+  "@depletionTriggerValue": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "stageInitialTitle": "Initial / Establishment",
+  "stageMidTitle": "Mid-Season (Flowering & Fruit)",
+  "stageLateTitle": "Late / Ripening",
+  "kcFactorLabel": "Kc",
+  "stageTargetMoistureLabel": "Target Moisture",
+  "riskOverWatering": "Over-Watering Risk",
+  "riskIrregularMoisture": "Irregular Moisture",
+  "riskFungalBacterial": "Fungal / Bacterial",
+  "cropTomatoTexture": "Well-Drained Loam",
+  "cropChiliTexture": "Sandy Loam",
+  "cropOkraTexture": "Deep Loamy Soil",
+  "cropBrinjalTexture": "Fertile Silt Loam",
+  "cropCucumberTexture": "Rich Organic Loam",
+  "cropSpinachTexture": "Moist Fertile Loam",
+  "cropOnionTexture": "Friable Sandy Loam",
+  "cropBananaTexture": "Deep Alluvial Loam",
+  "cropPapayaTexture": "Drained Red Loam",
+  "cropTomatoD3Name": "Fusarium Wilt",
+  "cropTomatoD3Symptoms": "Lower leaves yellow on one side first, brown stem sap vessels, midday wilt",
+  "cropTomatoD3Cause": "Warm waterlogged root zone (>80% moisture) lets soil fungus enter roots",
+  "cropTomatoD3Remedy": "Keep steady 45–75% drip moisture, avoid ponding, drench Trichoderma viride",
+  "cropChiliD3Name": "Anthracnose (Fruit Dieback)",
+  "cropChiliD3Symptoms": "Sunken dark concentric rings on green or ripening red chili pods",
+  "cropChiliD3Cause": "Overhead sprinkler splash in humid canopy spreading spores across fruits",
+  "cropChiliD3Remedy": "Water at root zone only in morning, remove rotted pods, spray neem or copper",
+  "cropOkraD3Name": "Root-Knot & Basal Rot",
+  "cropOkraD3Symptoms": "Patchy stunted yellow plants with swollen root knots dying rapidly after watering",
+  "cropOkraD3Cause": "Persistently soaked root zone (>80%) damages root tips and feeds soil pathogens",
+  "cropOkraD3Remedy": "Raise beds for runoff, maintain 45–75% cycle, mix neem cake and bio-agent",
+  "cropBrinjalD3Name": "Blossom Drop & Little Leaf",
+  "cropBrinjalD3Symptoms": "Buds and flowers drop early or cluster into tiny pale stunted shoots",
+  "cropBrinjalD3Cause": "Erratic dry-to-flood irrigation shocks during hot flowering periods",
+  "cropBrinjalD3Remedy": "Keep uniform 45–75% drip schedule, apply straw mulch, remove infected shoots",
+  "cropCucumberD3Name": "Bitter Fruit & Blossom Abort",
+  "cropCucumberD3Symptoms": "Dark bitter tips on cucumbers or yellowing baby fruits shriveling mid-vine",
+  "cropCucumberD3Cause": "Moisture depletion beyond FAO p=50% threshold during rapid fruit swell",
+  "cropCucumberD3Remedy": "Keep moisture strictly in 55–80% band with morning drip and steady calcium/potash",
+  "cropSpinachD3Name": "Early Bolting & Tip Burn",
+  "cropSpinachD3Symptoms": "Plants shoot seed stalks early and crisp brown burn appears along leaf edges",
+  "cropSpinachD3Cause": "Shallow feeder roots (20–35 cm) drying out past FAO p=20% limit in midday heat",
+  "cropSpinachD3Remedy": "Keep top 25 cm cool in 60–85% range with frequent light morning irrigations",
+  "cropOnionD3Name": "Bulb Splitting & Tip Dieback",
+  "cropOnionD3Symptoms": "Split double bulbs, dry burnt leaf tips, and uneven neck thickness",
+  "cropOnionD3Cause": "Sudden heavy irrigation after letting dry shallow bulbs stress past 30% p-limit",
+  "cropOnionD3Remedy": "Irrigate steadily every 2–3 days at 40–65%, then taper gently 15 days pre-harvest",
+  "cropBananaD3Name": "Choke-Throat & Bunch Stress",
+  "cropBananaD3Symptoms": "Bunch emerges jammed inside pseudostem or fingers remain short and thin",
+  "cropBananaD3Cause": "Root-zone moisture deficit (>35% TAW depletion) during shooting stage",
+  "cropBananaD3Remedy": "Hold steady 60–85% basin moisture with drip + thick trash mulch year-round",
+  "cropPapayaD3Name": "Waterlog Chlorosis & Flower Drop",
+  "cropPapayaD3Symptoms": "Entire crown turns pale yellow and female flowers drop within days of heavy rain/irrigation",
+  "cropPapayaD3Cause": "Papaya roots lack oxygen quickly in wet soil (>72%), halting nutrient uptake",
+  "cropPapayaD3Remedy": "Maintain 45–70% ring-drip outside trunk zone on mounded beds with drainage trenches",
+  "cloudConnectChipTitle": "Cloud",
+  "cloudConnectChipSub": "Internet / MQTT",
+  "wifiLocalSub": "Local LAN / AP",
+  "connectedViaCloud": "Connected via Cloud • {deviceId}",
+  "@connectedViaCloud": {
+    "placeholders": {
+      "deviceId": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudDeviceOnlineBadge": "Controller Online",
+  "cloudDeviceOfflineBadge": "Controller Offline (LWT)",
+  "cloudSheetTitle": "Connect via Cloud Internet (MQTT)",
+  "cloudSheetSubtitle": "Control pumps and monitor soil from anywhere over 4G/5G or home Wi-Fi.",
+  "mqttBrokerLabel": "MQTT Broker Host",
+  "mqttDeviceIdLabel": "Controller Device ID",
+  "mqttUseTlsLabel": "Use TLS Security (Port 8883)",
+  "mqttUserLabel": "Username (optional)",
+  "mqttPassLabel": "Password (optional)",
+  "connectCloudBtn": "Connect Cloud MQTT",
+  "invalidMqttConfig": "Enter a valid MQTT broker host, port, and device ID.",
+  "espProvisionTitle": "Configure ESP32 Router & Cloud",
+  "espProvisionSub": "Push farm router Wi-Fi + MQTT broker details over BLE or Local Wi-Fi into ESP32 NVS memory.",
+  "routerSsidLabel": "Farm Wi-Fi Router Name (SSID)",
+  "routerPassLabel": "Router Password",
+  "sendToEsp32Btn": "Save to ESP32 Memory",
+  "provisionRequiresLocal": "Connect via Bluetooth or Local Wi-Fi first to push router settings to ESP32.",
+  "invalidProvisionInput": "Enter Wi-Fi SSID, MQTT broker host, and device ID.",
+  "wifiSavedFeedback": "Sent Wi-Fi & Cloud config to ESP32 bridge!",
+  "weatherCardTitle": "Farm Weather & FAO ET₀",
+  "weatherOfflineHint": "Connect internet for live temperature, rain probability, and FAO-56 ET₀.",
+  "weatherRefreshBtn": "Refresh",
+  "weatherEt0Label": "Today ET₀",
+  "weatherRain12hLabel": "12h Rain Risk",
+  "rainSkipBannerTitle": "Rain Forecast — Skip Manual Watering",
+  "rainSkipBannerBody": "{prob}% rain chance ({mm} mm expected in 12h). Pause manual watering to save water and prevent root rot.",
+  "@rainSkipBannerBody": {
+    "placeholders": {
+      "prob": {
+        "type": "int"
+      },
+      "mm": {
+        "type": "String"
+      }
+    }
+  },
+  "farmLocationTitle": "Farm Weather Location",
+  "changeLocationBtn": "Change Location",
+  "locationLatLabel": "Latitude",
+  "locationLonLabel": "Longitude",
+  "locationNameLabel": "Farm / Village Name",
+  "saveLocationBtn": "Save Location",
+  "historyChartsTitle": "Soil & Tank Trend History",
+  "historyWindow24h": "24 Hours",
+  "historyWindow7d": "7 Days",
+  "historySoilSeries": "Soil Moisture %",
+  "historyTankSeries": "Tank Level %",
+  "historyEmptyMsg": "No trend points recorded yet — live readings save automatically.",
+  "historySamplesCount": "{count} readings",
+  "@historySamplesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stageDevTitle": "Crop Development",
+  "cropwatParamsTitle": "FAO CROPWAT Irrigation Parameters",
+  "cropwatDaysSuffix": "{days} d",
+  "@cropwatDaysSuffix": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "cropwatDailyEtcLabel": "ETc / day",
+  "cropwatTawLabel": "TAW (mm/m)",
+  "cropwatRawLabel": "RAW (mm)",
+  "cropwatKyLabel": "Yield Factor (Ky)",
+  "cropwatMaxRootLabel": "Max Root Zr",
+  "cropwatEffLabel": "Method Eff.",
+  "calcTitle": "Field Water & Pump Runtime Calculator",
+  "calcPlotAreaLabel": "Plot Area (m²)",
+  "calcPumpFlowLabel": "Pump Flow Rate (L/min)",
+  "calcEt0SourceLive": "Live Open-Meteo ET₀: {et0} mm/day",
+  "@calcEt0SourceLive": {
+    "placeholders": {
+      "et0": {
+        "type": "String"
+      }
+    }
+  },
+  "calcEt0SourceOffline": "Weather ET₀ Estimate (mm/day)",
+  "calcEt0Cool": "Cool 3.5",
+  "calcEt0Moderate": "Mod 5.0",
+  "calcEt0Hot": "Hot 6.8",
+  "calcDailyLitersLabel": "Daily Water",
+  "calcRuntimeLabel": "Pump Runtime / Cycle",
+  "calcIntervalLabel": "Water Every",
+  "calcLitersUnit": "{liters} L/day",
+  "@calcLitersUnit": {
+    "placeholders": {
+      "liters": {
+        "type": "String"
+      }
+    }
+  },
+  "calcMinutesUnit": "{mins} min",
+  "@calcMinutesUnit": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "calcDaysUnit": "{days} days",
+  "@calcDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "advisoryPanelTitle": "Online Live Advisory & Extended Agronomy",
+  "advisoryOfflineNote": "Connect internet once to fetch live pest risk, seasonal NPK splits & harvest tips (cached offline afterwards).",
+  "advisoryLoading": "Checking hyperlocal weather risk & crop advisory...",
+  "advisoryRefreshBtn": "Refresh Live Advice",
+  "advisoryFertigationLabel": "NPK Fertigation Plan",
+  "advisoryCompanionLabel": "Companion & Harvest Notes",
+  "advisoryBotanicalLabel": "Botanical Reference",
+  "tapPhotoZoomHint": "Tap photo to inspect",
+  "settingsAppearanceTitle": "App Appearance",
+  "settingsAppearanceSub": "Use sunny outdoor Light mode, low-glare Dark mode, or match phone settings.",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeQuickToggleTooltip": "Switch Theme",
+  "tankShortLabel": "Tank",
+  "waitingTelemetryBeforePump": "Waiting for live sensor reading before manual pump control.",
+  "refreshTooltip": "Refresh & Reconnect",
+  "openWifiSettingsBtn": "Open Phone Wi-Fi Settings",
+  "autoReconnectTitle": "Auto-Reconnect Link",
+  "autoReconnectSub": "Automatically retry Bluetooth or Wi-Fi when the signal drops unexpectedly.",
+  "reconnectingStatus": "Reconnecting ({attempt}/{maxAttempts})...",
+  "@reconnectingStatus": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "maxAttempts": {
+        "type": "int"
+      }
+    }
+  },
+  "wifiConnectHintManual": "Join Wi-Fi \"AgroPulse-AP\" (password: 12345678) in phone settings first if auto-join fails.",
+  "catFieldCrops": "Field Crops",
+  "selfHealingStatus": "Reconnecting / Refreshing...",
+  "fixRetryBtn": "Fix / Retry",
+  "howToFixBtn": "Help",
+  "closeBtn": "Close",
+  "deleteBtn": "Delete",
+  "errHelpHeader": "HOW TO FIX",
+  "errHelpWifiTitle": "Wi-Fi Bridge Unreachable",
+  "errHelpWifiSummary": "The app could not reach your ESP32 over local Wi-Fi or internet cloud.",
+  "errHelpWifiStep1": "Verify the ESP32 is powered on and close enough to your phone.",
+  "errHelpWifiStep2": "Open Phone Wi-Fi Settings and join \"AgroPulse-AP\" (password: 12345678).",
+  "errHelpWifiStep3": "Confirm IP is 192.168.4.1 and Port is 8888, then tap Fix / Retry.",
+  "errHelpBtTitle": "Bluetooth Disconnected",
+  "errHelpBtSummary": "Bluetooth link to AgroPulse-ESP32 or HC-05 dropped or was out of range.",
+  "errHelpBtStep1": "Keep Bluetooth turned ON and stay within 8–10 meters of the controller box.",
+  "errHelpBtStep2": "Ensure Android Nearby Devices / Location permission is allowed for AgroPulse IoT.",
+  "errHelpBtStep3": "Tap Fix / Retry or re-select \"AgroPulse-ESP32\" from the Bluetooth scanner.",
+  "errHelpDryRunTitle": "Tank Empty — Dry-Run Safety Lock",
+  "errHelpDryRunSummary": "Field Irrigation Pump (D7) is locked OFF to prevent motor overheating when tank ADC <= 100.",
+  "errHelpDryRunStep1": "Refill your main water storage tank until water covers the A1 level probe (ADC > 120).",
+  "errHelpDryRunStep2": "If Pump 2 (Refill) is wired, wait in AUTO mode or switch to MANUAL to turn ON Pump 2.",
+  "errHelpDryRunStep3": "Check A1 level probe wires if the tank is visibly full but reading stays <= 100.",
+  "errHelpStaleTitle": "No Live Sensor Data Received",
+  "errHelpStaleSummary": "No valid DATA frame arrived from Arduino Uno in over 4 seconds.",
+  "errHelpStaleStep1": "Tap the Refresh button or Fix / Retry to request a fresh sensor frame.",
+  "errHelpStaleStep2": "Check Uno D10/D11 wiring to ESP32 GPIO17/GPIO16 (and the 1k/2k voltage divider).",
+  "errHelpStaleStep3": "Confirm Arduino Uno & ESP32 share a common GND and both boards have stable 5V power.",
+  "errHelpTimeoutTitle": "Pump / Settings Command Timed Out",
+  "errHelpTimeoutSummary": "The button command took too long to transmit over the wireless link.",
+  "errHelpTimeoutStep1": "Switch mode to MANUAL first if turning pumps ON or OFF from your phone.",
+  "errHelpTimeoutStep2": "Tap Fix / Retry to refresh the wireless socket/GATT link cleanly.",
+  "errHelpTimeoutStep3": "Move closer to ESP32 or switch between Wi-Fi and Bluetooth if signal is noisy.",
+  "addCustomCropBtn": "Add Crop",
+  "addCustomCropTitle": "Add Custom Crop",
+  "editCustomCropTitle": "Edit Custom Crop",
+  "customCropBadge": "Custom",
+  "customCropNameLabel": "Crop Name",
+  "customCropNameHint": "e.g., Strawberry, Coriander, Turmeric",
+  "customCropCategoryLabel": "Crop Category",
+  "customCropNotesLabel": "Irrigation, Soil Depth & Disease Notes (Optional)",
+  "customCropNotesHint": "e.g., Probe 25 cm deep; drip every morning for 15 min",
+  "saveCustomCropBtn": "Save Custom Crop",
+  "customCropNameRequired": "Please enter a crop name.",
+  "customCropHysteresisErr": "Stop % must be at least 5% higher than Start % to protect the pump.",
+  "deleteCustomCropTitle": "Delete Custom Crop?",
+  "deleteCustomCropMsg": "Remove \"{name}\" from your offline Plant Guide and presets?",
+  "@deleteCustomCropMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customCropDefaultBestTime": "Early morning (6–9 AM) for lower evaporation",
+  "customCropDefaultFlowering": "Keep steady {band} moisture during flowering & fruit set",
+  "@customCropDefaultFlowering": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "customCropDefaultFruiting": "Avoid sharp wet-dry cycles; maintain {band} until maturity",
+  "@customCropDefaultFruiting": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "customCropDefaultMethod": "Root-zone drip irrigation with surface mulch",
+  "customCropDefaultTexture": "Well-Drained Loam",
+  "customCropDefaultSoil": "Loosen top 25 cm root bed and avoid standing water after rain.",
+  "customCropDefaultMulch": "Apply 5 cm organic straw or dry leaves to reduce soil heat & moisture loss.",
+  "customCropDefaultNutrients": "Enrich with compost/FYM and split balanced NPK through drip lines.",
+  "customCropD1Name": "Root Rot / Waterlogging Stress",
+  "customCropD1Symptoms": "Lower leaves yellow cleanly and plants wilt softly despite wet soil",
+  "customCropD1Cause": "Running irrigation consistently above {stopPct}% saturates root air pockets",
+  "@customCropD1Cause": {
+    "placeholders": {
+      "stopPct": {
+        "type": "int"
+      }
+    }
+  },
+  "customCropD1Remedy": "Use controller automation between {startPct}%–{stopPct}% and improve bed drainage",
+  "@customCropD1Remedy": {
+    "placeholders": {
+      "startPct": {
+        "type": "int"
+      },
+      "stopPct": {
+        "type": "int"
+      }
+    }
+  },
+  "customCropD2Name": "Moisture-Deficit Leaf Curl & Wilt",
+  "customCropD2Symptoms": "Leaf margins roll inward at noon and blossoms/shoots slow down",
+  "customCropD2Cause": "Soil dropping well below {startPct}% under peak afternoon sunlight",
+  "@customCropD2Cause": {
+    "placeholders": {
+      "startPct": {
+        "type": "int"
+      }
+    }
+  },
+  "customCropD2Remedy": "Apply thresholds ({startPct}%–{stopPct}%) to Uno and mulch the root zone",
+  "@customCropD2Remedy": {
+    "placeholders": {
+      "startPct": {
+        "type": "int"
+      },
+      "stopPct": {
+        "type": "int"
+      }
+    }
+  },
+  "customCropD3Name": "Fungal Leaf Spot / Powdery Mildew",
+  "customCropD3Symptoms": "Brown circular spots or white powdery coating on mature foliage",
+  "customCropD3Cause": "Evening overhead watering that leaves foliage damp overnight",
+  "customCropD3Remedy": "Water strictly at soil root zone in morning and prune crowded lower leaves",
+  "helpCenterTitle": "Troubleshooting & Bug Report",
+  "helpCenterSub": "Tap a common issue for step-by-step fixes, or send diagnostics to support.",
+  "helpTopicWifi": "Wi-Fi Issue",
+  "helpTopicBluetooth": "Bluetooth Drop",
+  "helpTopicDryRun": "Tank Empty Lock",
+  "helpTopicNoData": "No Sensor Data",
+  "helpTopicButtons": "Buttons / Timeout",
+  "reportBugBtn": "Report a Bug / Send Diagnostics",
+  "bugReportTitle": "Report a Bug",
+  "bugReportSub": "Recent serial frames, app language, active transport, and error status are attached automatically.",
+  "bugCategoryLabel": "Issue Category",
+  "bugCatButtons": "Button not working",
+  "bugCatConnectivity": "Wi-Fi / Bluetooth issue",
+  "bugCatSensors": "Wrong sensor reading",
+  "bugCatUiCrash": "App crash / UI issue",
+  "bugCatOther": "Other",
+  "bugDescLabel": "What happened? (Optional)",
+  "bugDescHint": "e.g., Tapped Manual Pump 1 on Wi-Fi and nothing changed",
+  "bugDiagnosticsPreviewLabel": "ATTACHED DIAGNOSTIC SUMMARY",
+  "copyReportBtn": "Copy Report",
+  "shareReportBtn": "Share Report",
+  "bugReportCopiedMsg": "Diagnostic bug report copied to clipboard.",
+  "bugReportShareFallbackMsg": "Share menu unavailable — report copied to clipboard instead.",
+  "aboutTagline": "Smart Irrigation · Healthy Crops · Better Tomorrow",
+  "cropPotatoName": "Potato",
+  "cropPotatoBestTime": "Cool morning (6–9 AM); light ridging",
+  "cropPotatoSeedling": "Light furrow/drip moisture until sprout emergence (Day 1–25)",
+  "cropPotatoFlowering": "Peak uniform tuber initiation drip every 3–4 days (55–80%)",
+  "cropPotatoFruiting": "Stop watering 10–12 days pre-harvest to cure skin",
+  "cropPotatoMethod": "Drip on raised ridges or light alternate furrows",
+  "cropPotatoTexture": "Loose Sandy Loam",
+  "cropPotatoSoil": "Loose deep beds (pH 5.5–6.5); never let water pool in ridges.",
+  "cropPotatoMulch": "5 cm paddy straw between ridges keeps tuber zone cool.",
+  "cropPotatoNutrients": "Basal P/K + split N & SOP potash at Day 25 and Day 45.",
+  "cropPotatoD1Name": "Late Blight (Phytophthora)",
+  "cropPotatoD1Symptoms": "Water-soaked dark green/brown patches on leaf tips with white mold underneath",
+  "cropPotatoD1Cause": "Humid foliage (>80% RH) & wet nights caused by evening irrigation",
+  "cropPotatoD1Remedy": "Water only via morning drip, earth up ridges, spray copper fungicide",
+  "cropPotatoD2Name": "Black Scurf & Stem Rot",
+  "cropPotatoD2Symptoms": "Brown sunken stem lesions and black crust specks on harvested tubers",
+  "cropPotatoD2Cause": "Waterlogged ridges keeping soil moisture >82% for several days",
+  "cropPotatoD2Remedy": "Keep 55–80% drip cycle, open furrow outlets, treat seed with Trichoderma",
+  "cropPotatoD3Name": "Hollow Heart & Knobby Tubers",
+  "cropPotatoD3Symptoms": "Cracked, bumpy tubers with empty brown cavities inside center",
+  "cropPotatoD3Cause": "Dry soil shock (<45%) followed by heavy flood irrigation during bulking",
+  "cropPotatoD3Remedy": "Use AUTO hysteresis 55–80% so tuber growth stays uniform",
+  "cropCabbageName": "Cabbage",
+  "cropCabbageBestTime": "Early morning (6–9 AM) for firm heads",
+  "cropCabbageSeedling": "Light daily root wetting for 15–25 days post-transplant",
+  "cropCabbageFlowering": "Keep steady 55–80% during leaf-cupping & head filling",
+  "cropCabbageFruiting": "Avoid sudden heavy rain/watering on tight heads or heads split",
+  "cropCabbageMethod": "Micro-drip lines along twin rows (60x45 cm)",
+  "cropCabbageTexture": "Fertile Clay-Loam",
+  "cropCabbageSoil": "Firm moisture-holding loam (pH 6.0–7.0) with good furrow drainage.",
+  "cropCabbageMulch": "Organic grass/leaf mulch reduces stem evaporation by 25%.",
+  "cropCabbageNutrients": "Weekly 19:19:19 + calcium nitrate; add boron 0.15% at cupping.",
+  "cropCabbageD1Name": "Black Rot (Xanthomonas)",
+  "cropCabbageD1Symptoms": "Yellow V-shaped dead patches at leaf margins with blackened leaf veins",
+  "cropCabbageD1Cause": "Overhead sprinkler splash carrying bacteria from soil to wet leaves",
+  "cropCabbageD1Remedy": "Irrigate strictly at soil via drip, remove yellow lower leaves, neem spray",
+  "cropCabbageD2Name": "Clubroot & Damping-Off",
+  "cropCabbageD2Symptoms": "Wilted purple-tinted seedlings with swollen club-shaped roots",
+  "cropCabbageD2Cause": "Standing water in acidic wet soil (>82%) around shallow feeder roots",
+  "cropCabbageD2Remedy": "Keep 55–80% drip cycle, check pH 6.5–7.0, drench Trichoderma",
+  "cropCabbageD3Name": "Head Splitting & Tip Burn",
+  "cropCabbageD3Symptoms": "Mature tight cabbage heads split open radially after irrigation",
+  "cropCabbageD3Cause": "Letting soil dry <45% then flooding suddenly past 80%",
+  "cropCabbageD3Remedy": "Hold steady 55–80% range via Uno automation and harvest heads promptly",
+  "cropCauliflowerName": "Cauliflower",
+  "cropCauliflowerBestTime": "Cool morning (6–9 AM); never wet open curds late evening",
+  "cropCauliflowerSeedling": "Steady light moisture (55–75%) during root establishment",
+  "cropCauliflowerFlowering": "Even 55–78% irrigation during curd initiation & white swell",
+  "cropCauliflowerFruiting": "Avoid flooding tight white curds; blanch outer leaves softly",
+  "cropCauliflowerMethod": "Drip on raised ridges; zero overhead spray after curd appears",
+  "cropCauliflowerTexture": "Rich Well-Drained Loam",
+  "cropCauliflowerSoil": "Deep organic loam (pH 6.0–7.0) with strict ridge drainage.",
+  "cropCauliflowerMulch": "Dry leaf/straw mulch stabilizes root heat at curd set.",
+  "cropCauliflowerNutrients": "Balanced NPK + calcium nitrate + trace boron & molybdenum.",
+  "cropCauliflowerD1Name": "Curd Brown Rot & Hollow Stem",
+  "cropCauliflowerD1Symptoms": "Rust-brown water-soaked curd spots and bitter brownish center cavity",
+  "cropCauliflowerD1Cause": "Moisture fluctuations blocking boron uptake during rapid curd growth",
+  "cropCauliflowerD1Remedy": "Maintain steady 50–75% drip cycle and foliar spray borax 0.2%",
+  "cropCauliflowerD2Name": "Downy Mildew on Curds",
+  "cropCauliflowerD2Symptoms": "Yellow angular leaf spots and black speckles beneath snowy curds",
+  "cropCauliflowerD2Cause": "Nighttime canopy humidity from late afternoon irrigation",
+  "cropCauliflowerD2Remedy": "Irrigate strictly before 9 AM, space rows cleanly, avoid wet foliage",
+  "cropCauliflowerD3Name": "Buttoning (Tiny Undersized Curds)",
+  "cropCauliflowerD3Symptoms": "Plants produce tiny coin-sized premature heads with weak leaf cover",
+  "cropCauliflowerD3Cause": "Early water stress (<40%) shocking young roots in weeks 2–4",
+  "cropCauliflowerD3Remedy": "Keep continuous 50–75% schedule right from transplanting Day 1",
+  "cropCarrotName": "Carrot",
+  "cropCarrotBestTime": "Early morning (6–9 AM) light uniform soak",
+  "cropCarrotSeedling": "Gentle fine mist/drip to keep top 5 cm moist for germination",
+  "cropCarrotFlowering": "Steady 45–70% moisture for straight long taproot swell",
+  "cropCarrotFruiting": "Cut water 5–7 days before harvest to boost sweetness and crunch",
+  "cropCarrotMethod": "Close-spaced drip tape on soft stone-free raised beds",
+  "cropCarrotTexture": "Deep Loose Sandy Loam",
+  "cropCarrotSoil": "Work soil 35 cm deep cleanly; hard clods cause forked roots.",
+  "cropCarrotMulch": "Thin straw mulch protects sprouting seeds from crusting.",
+  "cropCarrotNutrients": "Balanced P at sowing + potash during swell; avoid fresh manure.",
+  "cropCarrotD1Name": "Root Splitting & Cracking",
+  "cropCarrotD1Symptoms": "Deep vertical splits running down the side of orange taproots",
+  "cropCarrotD1Cause": "Dry soil (<35%) suddenly soaked heavily >75% during root enlargement",
+  "cropCarrotD1Remedy": "Lock Uno settings cleanly at 45–70% so soil moisture stays even",
+  "cropCarrotD2Name": "Root-Knot Nematodes (Galls & Forking)",
+  "cropCarrotD2Symptoms": "Hairy beaded knots along tiny roots and stubby forked carrots",
+  "cropCarrotD2Cause": "Continuously soggy warm beds (>75%) multiplying nematodes",
+  "cropCarrotD2Remedy": "Apply neem cake before sowing, keep 45–70% moisture, rotate crops",
+  "cropCarrotD3Name": "Alternaria Leaf Blight",
+  "cropCarrotD3Symptoms": "Dark brown yellow-halo spots curling feathery tops brown",
+  "cropCarrotD3Cause": "Dense damp foliage watered overhead in humid weather",
+  "cropCarrotD3Remedy": "Drip irrigate in the morning and thin crowded rows for airflow",
+  "cropSugarcaneName": "Sugarcane",
+  "cropSugarcaneBestTime": "Morning or cooler late afternoon in deep furrows",
+  "cropSugarcaneSeedling": "Frequent light cycles (55–80%) for rapid sett germination (Day 1–45)",
+  "cropSugarcaneFlowering": "Grand growth peak water demand: maintain 60–85% through drip",
+  "cropSugarcaneFruiting": "Gradually dry back to 40–60% in last 3 weeks to concentrate sugar",
+  "cropSugarcaneMethod": "Subsurface/paired-row drip with trash mulching",
+  "cropSugarcaneTexture": "Deep Clay-Loam",
+  "cropSugarcaneSoil": "Deep aerated soil (pH 6.0–7.5) reaching 90+ cm with clear drainage.",
+  "cropSugarcaneMulch": "Lay dried cane trash between rows to lock moisture & suppress weeds.",
+  "cropSugarcaneNutrients": "Monthly N + K2O splits via drip from Day 30 to Day 180.",
+  "cropSugarcaneD1Name": "Red Rot (Colletotrichum)",
+  "cropSugarcaneD1Symptoms": "Top 3rd/4th leaf yellows; split stalks show red pith with white cross-bands",
+  "cropSugarcaneD1Cause": "Stagnant floodwater carrying fungal spores across low-lying cane rows",
+  "cropSugarcaneD1Remedy": "Drain stagnant furrows, use drip at 55–85%, plant disease-free setts",
+  "cropSugarcaneD2Name": "Sett Rot / Wilt in Saturated Soil",
+  "cropSugarcaneD2Symptoms": "Planted cane buds blacken and rot before sprouting green shoots",
+  "cropSugarcaneD2Cause": "Over-irrigating freshly planted furrows (>85%) suffocates buds",
+  "cropSugarcaneD2Remedy": "Keep initial 45 days strictly inside 55–80% with light morning cycles",
+  "cropSugarcaneD3Name": "Moisture-Stress Lodging & Short Internodes",
+  "cropSugarcaneD3Symptoms": "Leaf spindles curl by 11 AM, internodes shorten, and canes dry fibrous",
+  "cropSugarcaneD3Cause": "Delaying irrigation beyond 65% depletion during hot summer elongation",
+  "cropSugarcaneD3Remedy": "Place Uno probe 50–60 cm deep and sync thresholds to 55–85%",
+  "cropMaizeName": "Maize / Corn",
+  "cropMaizeBestTime": "Early morning (6–9 AM); critical at knee-high & silking",
+  "cropMaizeSeedling": "Light germination irrigation (45–70%) without crusting soil",
+  "cropMaizeFlowering": "Critical tasseling & silking moisture peak (55–78%)",
+  "cropMaizeFruiting": "Grain milk & dough stages keep 45–68%, then stop at dry husk",
+  "cropMaizeMethod": "Ridge-and-furrow or drip line per crop row",
+  "cropMaizeTexture": "Deep Well-Drained Loam",
+  "cropMaizeSoil": "Deep fertile loam (pH 5.8–7.2); maize stalls within 48h if flooded.",
+  "cropMaizeMulch": "Spread crop residue mulch between rows during dry summer heat.",
+  "cropMaizeNutrients": "1/3 basal NPK + split nitrogen at V6 & tasseling with zinc sulfate.",
+  "cropMaizeD1Name": "Northern Corn Leaf Blight",
+  "cropMaizeD1Symptoms": "Long cigar-shaped grey-green dead streaks running along lower leaves",
+  "cropMaizeD1Cause": "Humid dew staying past midday from dense late irrigation",
+  "cropMaizeD1Remedy": "Irrigate strictly at dawn in soil only, keep spacing airy",
+  "cropMaizeD2Name": "Downy Mildew / Waterlog Stunting",
+  "cropMaizeD2Symptoms": "Pale yellow streaks from leaf base and stunted yellow seedlings",
+  "cropMaizeD2Cause": "Poor furrow drainage holding moisture >80% during seedling stage",
+  "cropMaizeD2Remedy": "Cut drainage outlets at row ends and stay inside 45–75% range",
+  "cropMaizeD3Name": "Tassel Blast & Poor Tip Fill",
+  "cropMaizeD3Symptoms": "Cob tips remain bare and empty with shriveled bleached tassels",
+  "cropMaizeD3Cause": "Soil drying past 55% TAW depletion during the critical pollination week",
+  "cropMaizeD3Remedy": "Maintain 45–75% Uno auto-schedule strictly through tasseling & silking"
+}
