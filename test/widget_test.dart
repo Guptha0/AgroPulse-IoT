@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,11 +9,13 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:greenhouse_iot/app/greenhouse_app.dart';
+import 'package:greenhouse_iot/core/models/device_endpoint.dart';
 import 'package:greenhouse_iot/core/models/telemetry_snapshot.dart';
 import 'package:greenhouse_iot/core/models/threshold_config.dart';
 import 'package:greenhouse_iot/services/agronomy/online_advisory_service.dart';
 import 'package:greenhouse_iot/services/network/connectivity_service.dart';
 import 'package:greenhouse_iot/services/storage/settings_repository.dart';
+import 'package:greenhouse_iot/services/transport/greenhouse_transport.dart';
 import 'package:greenhouse_iot/services/transport/simulated_greenhouse_transport.dart';
 import 'package:greenhouse_iot/services/weather/open_meteo_service.dart';
 import 'package:greenhouse_iot/state/greenhouse_controller.dart';
@@ -955,4 +958,192 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
   });
+
+  testWidgets(
+      'Dashboard displays live JSON Soil 1, Soil 2, Tank, Temp, Hum, "--" fallback & Debug Strip',
+      (tester) async {
+    final fakeLines = StreamController<String>.broadcast();
+    final fakeStatus = StreamController<ConnectionStatus>.broadcast();
+    final fakeRssi = StreamController<int?>.broadcast();
+    final fakeErrors = StreamController<String>.broadcast();
+    final fakeTransport = _TestJsonTransport(
+      fakeLines,
+      fakeStatus,
+      fakeRssi,
+      fakeErrors,
+    );
+
+    final controller = GreenhouseController(
+      wifiTransport: fakeTransport,
+      settingsRepository: SettingsRepository(),
+      connectivityService: ConnectivityService(initialOnline: false),
+      autoLoadSettings: false,
+    );
+    addTearDown(() {
+      controller.dispose();
+      unawaited(fakeLines.close());
+      unawaited(fakeStatus.close());
+      unawaited(fakeRssi.close());
+      unawaited(fakeErrors.close());
+    });
+
+    await tester.pumpWidget(GreenhouseApp(controller: controller));
+    await tester.pump();
+
+    await controller.connectWifiBridge('192.168.4.1', 8888);
+    await tester.pump();
+    const fullPayload =
+        '{"soil1":45,"soil2":41,"tank":70,"temp":28.4,"hum":61.5,"pump1":0,"pump2":0}';
+    fakeLines.add(fullPayload);
+    await tester.pump(const Duration(milliseconds: 60));
+
+    expect(find.byKey(const Key('live_raw_debug_strip')), findsOneWidget);
+    expect(find.textContaining(fullPayload), findsOneWidget);
+
+    final dashScrollable = find
+        .descendant(
+          of: find.byType(DashboardScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('soil1_reading_tile')),
+      200,
+      scrollable: dashScrollable,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('soil1_reading_tile')),
+        matching: find.text('45%'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('soil2_reading_tile')),
+        matching: find.text('41%'),
+      ),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('climate_telemetry_card')),
+      200,
+      scrollable: dashScrollable,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('telemetry_temp_card')),
+        matching: find.text('28.4 °C'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('telemetry_hum_card')),
+        matching: find.text('61.5 %'),
+      ),
+      findsOneWidget,
+    );
+
+    const partialPayload = '{"soil":48,"tank":65,"temp":29.0,"pump1":1,"pump2":0}';
+    fakeLines.add(partialPayload);
+    await tester.pump(const Duration(milliseconds: 60));
+
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('soil1_reading_tile')),
+      -200,
+      scrollable: dashScrollable,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('soil1_reading_tile')),
+        matching: find.text('48%'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('soil2_reading_tile')),
+        matching: find.text('--'),
+      ),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('climate_telemetry_card')),
+      200,
+      scrollable: dashScrollable,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('telemetry_temp_card')),
+        matching: find.text('29.0 °C'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('telemetry_hum_card')),
+        matching: find.text('--'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.runAsync(() => controller.disconnect());
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+}
+
+class _TestJsonTransport implements GreenhouseTransport {
+  _TestJsonTransport(
+    this._lines,
+    this._status,
+    this._rssi,
+    this._errors,
+  );
+
+  final StreamController<String> _lines;
+  final StreamController<ConnectionStatus> _status;
+  final StreamController<int?> _rssi;
+  final StreamController<String> _errors;
+  ConnectionStatus _current = ConnectionStatus.disconnected;
+  DeviceEndpoint? _endpoint;
+
+  @override
+  Stream<String> get incomingLines => _lines.stream;
+
+  @override
+  Stream<ConnectionStatus> get statusStream => _status.stream;
+
+  @override
+  Stream<int?> get rssiStream => _rssi.stream;
+
+  @override
+  Stream<String> get errorMessages => _errors.stream;
+
+  @override
+  ConnectionStatus get currentStatus => _current;
+
+  @override
+  DeviceEndpoint? get activeEndpoint => _endpoint;
+
+  @override
+  Future<void> connect(DeviceEndpoint endpoint) async {
+    _endpoint = endpoint;
+    _current = ConnectionStatus.connected;
+    _status.add(_current);
+  }
+
+  @override
+  Future<void> disconnect() async {
+    _endpoint = null;
+    _current = ConnectionStatus.disconnected;
+    _status.add(_current);
+  }
+
+  @override
+  Future<void> sendLine(String line) async {}
+
+  @override
+  Future<void> dispose() async {}
 }

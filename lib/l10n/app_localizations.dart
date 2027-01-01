@@ -4739,6 +4739,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maintain 45–75% Uno auto-schedule strictly through tasseling & silking'**
   String get cropMaizeD3Remedy;
+
+  /// No description provided for @soil1Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil 1'**
+  String get soil1Label;
+
+  /// No description provided for @soil2Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil 2'**
+  String get soil2Label;
+
+  /// No description provided for @temperatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get temperatureTitle;
+
+  /// No description provided for @humidityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get humidityTitle;
+
+  /// No description provided for @liveDebugLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Packet'**
+  String get liveDebugLabel;
+
+  /// No description provided for @waitingJsonPacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for telemetry packet...'**
+  String get waitingJsonPacket;
 }
 
 class _AppLocalizationsDelegate

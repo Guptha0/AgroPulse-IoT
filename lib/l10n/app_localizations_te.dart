@@ -2755,4 +2755,22 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get cropMaizeD3Remedy =>
       'ఈనె మరియు జుట్టు దశలో తప్పనిసరిగా 45–75% ఆటో షెడ్యూల్ వాడండి';
+
+  @override
+  String get soil1Label => 'నేల 1';
+
+  @override
+  String get soil2Label => 'నేల 2';
+
+  @override
+  String get temperatureTitle => 'ఉష్ణోగ్రత';
+
+  @override
+  String get humidityTitle => 'తేమ';
+
+  @override
+  String get liveDebugLabel => 'చివరి ప్యాకెట్';
+
+  @override
+  String get waitingJsonPacket => 'టెలిమెట్రీ ప్యాకెట్ కోసం వేచి ఉంది...';
 }

@@ -1160,5 +1160,11 @@
   "cropMaizeD3Name": "Tassel Blast & Poor Tip Fill",
   "cropMaizeD3Symptoms": "Cob tips remain bare and empty with shriveled bleached tassels",
   "cropMaizeD3Cause": "Soil drying past 55% TAW depletion during the critical pollination week",
-  "cropMaizeD3Remedy": "Maintain 45–75% Uno auto-schedule strictly through tasseling & silking"
+  "cropMaizeD3Remedy": "Maintain 45–75% Uno auto-schedule strictly through tasseling & silking",
+  "soil1Label": "Soil 1",
+  "soil2Label": "Soil 2",
+  "temperatureTitle": "Temperature",
+  "humidityTitle": "Humidity",
+  "liveDebugLabel": "Last Packet",
+  "waitingJsonPacket": "Waiting for telemetry packet..."
 }

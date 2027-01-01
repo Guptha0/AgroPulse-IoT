@@ -2743,4 +2743,22 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cropMaizeD3Remedy =>
       'मंजर व रेशे निकलते समय सख्ती से 45–75% ऑटो सिंचाई चालू रखें';
+
+  @override
+  String get soil1Label => 'मिट्टी 1';
+
+  @override
+  String get soil2Label => 'मिट्टी 2';
+
+  @override
+  String get temperatureTitle => 'तापमान';
+
+  @override
+  String get humidityTitle => 'आर्द्रता';
+
+  @override
+  String get liveDebugLabel => 'अंतिम पैकेट';
+
+  @override
+  String get waitingJsonPacket => 'टेलीमेट्री पैकेट की प्रतीक्षा है...';
 }

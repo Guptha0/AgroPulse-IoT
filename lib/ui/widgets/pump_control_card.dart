@@ -96,6 +96,8 @@ class PumpControlCard extends StatelessWidget {
     final mode = controller.effectiveMode;
     final isManual = mode == ControlMode.manual;
     final dryRunLocked = telemetry?.isDryRunLocked ?? false;
+    final pump1Known = telemetry?.hasPump1 ?? false;
+    final pump2Known = telemetry?.hasPump2 ?? false;
     final pump1On = controller.effectivePump1On;
     final pump2On = controller.effectivePump2On;
 
@@ -210,7 +212,9 @@ class PumpControlCard extends StatelessWidget {
               lockedBySafety: dryRunLocked,
               statusBadgeText: dryRunLocked
                   ? l10n.pumpLocked
-                  : (pump1On ? l10n.pumpRunning : l10n.pumpStopped),
+                  : (telemetry != null && !pump1Known && !controller.isPump1Pending
+                      ? '--'
+                      : (pump1On ? l10n.pumpRunning : l10n.pumpStopped)),
               actionButtonLabel: dryRunLocked
                   ? l10n.pumpLocked
                   : (pump1On ? l10n.turnOffWatering : l10n.turnOnWatering),
@@ -238,7 +242,10 @@ class PumpControlCard extends StatelessWidget {
               pending: controller.isPump2Pending,
               enabled: linked && isManual,
               lockedBySafety: false,
-              statusBadgeText: pump2On ? l10n.pumpRunning : l10n.pumpStopped,
+              statusBadgeText:
+                  telemetry != null && !pump2Known && !controller.isPump2Pending
+                      ? '--'
+                      : (pump2On ? l10n.pumpRunning : l10n.pumpStopped),
               actionButtonLabel:
                   pump2On ? l10n.turnOffRefill : l10n.turnOnRefill,
               onPressed: () => _handlePump2Toggle(context, !pump2On, l10n),

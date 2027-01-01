@@ -2757,4 +2757,22 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get cropMaizeD3Remedy =>
       'ಹೂಗೊಂಚಲು ಮತ್ತು ಸಿಲ್ಕ್ ಹಂತದಲ್ಲಿ ತಪ್ಪದೇ 45–75% ಆಟೋ ನೀರಾವರಿ ಇರಿಸಿ';
+
+  @override
+  String get soil1Label => 'ಮಣ್ಣು 1';
+
+  @override
+  String get soil2Label => 'ಮಣ್ಣು 2';
+
+  @override
+  String get temperatureTitle => 'ತಾಪಮಾನ';
+
+  @override
+  String get humidityTitle => 'ತೇವಾಂಶ';
+
+  @override
+  String get liveDebugLabel => 'ಕೊನೆಯ ಪ್ಯಾಕೆಟ್';
+
+  @override
+  String get waitingJsonPacket => 'ಟೆಲಿಮೆಟ್ರಿ ಪ್ಯಾಕೆಟ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ...';
 }

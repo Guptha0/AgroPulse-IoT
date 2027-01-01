@@ -135,8 +135,15 @@ class BluetoothSerialTransport
           }
         }
       case 'data':
-        final chunk = event['bytes'] as String? ?? '';
-        for (final line in _framingDecoder.addChunk(chunk)) {
+        final rawBytes = event['rawBytes'];
+        final List<String> decodedLines;
+        if (rawBytes is List<int>) {
+          decodedLines = _framingDecoder.addBytes(rawBytes);
+        } else {
+          final chunk = event['bytes'] as String? ?? '';
+          decodedLines = _framingDecoder.addChunk(chunk);
+        }
+        for (final line in decodedLines) {
           if (!_incomingLinesController.isClosed) {
             _incomingLinesController.add(line);
           }
@@ -292,13 +299,18 @@ class BluetoothSerialTransport
     try {
       final transportArg =
           endpoint.kind == TransportKind.bluetoothBle ? 'ble' : 'classic';
-      await _methodChannel.invokeMapMethod<String, dynamic>('connect', {
+      final response =
+          await _methodChannel.invokeMapMethod<String, dynamic>('connect', {
         'address': endpoint.address,
         'transport': transportArg,
         'baudRate': endpoint.baudRate,
       });
       if (_disposed || epoch != _connectEpoch) {
         return;
+      }
+      if (response?['status'] == 'connected') {
+        _setStatus(ConnectionStatus.connected);
+        _startRssiPolling();
       }
     } on MissingPluginException {
       if (_disposed || epoch != _connectEpoch) return;

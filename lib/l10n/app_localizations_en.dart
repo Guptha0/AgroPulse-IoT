@@ -2757,4 +2757,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cropMaizeD3Remedy =>
       'Maintain 45–75% Uno auto-schedule strictly through tasseling & silking';
+
+  @override
+  String get soil1Label => 'Soil 1';
+
+  @override
+  String get soil2Label => 'Soil 2';
+
+  @override
+  String get temperatureTitle => 'Temperature';
+
+  @override
+  String get humidityTitle => 'Humidity';
+
+  @override
+  String get liveDebugLabel => 'Last Packet';
+
+  @override
+  String get waitingJsonPacket => 'Waiting for telemetry packet...';
 }

@@ -195,8 +195,7 @@ class WifiTcpTransport implements GreenhouseTransport {
       _socketSubscription = socket.listen(
         (bytes) {
           if (_disposed || epoch != _connectEpoch) return;
-          final chunk = utf8.decode(bytes, allowMalformed: true);
-          for (final line in _framingDecoder.addChunk(chunk)) {
+          for (final line in _framingDecoder.addBytes(bytes)) {
             if (!_incomingLinesController.isClosed) {
               _incomingLinesController.add(line);
             }

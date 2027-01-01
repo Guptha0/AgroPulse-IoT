@@ -554,11 +554,14 @@ class BluetoothSerialBridge(
         }
 
         val devices = adapter.bondedDevices.orEmpty().map { device ->
+            val devName = device.name?.takeIf { it.isNotBlank() } ?: "Paired Controller"
+            val isBleOnly = device.type == BluetoothDevice.DEVICE_TYPE_LE &&
+                !devName.contains("AgroPulse-BT", ignoreCase = true)
             mapOf(
                 "id" to device.address,
-                "name" to (device.name?.takeIf { it.isNotBlank() } ?: "Paired Controller"),
+                "name" to devName,
                 "address" to device.address,
-                "transport" to if (device.type == BluetoothDevice.DEVICE_TYPE_LE) "ble" else "classic",
+                "transport" to if (isBleOnly) "ble" else "classic",
                 "bonded" to true,
                 "rssi" to null
             )
@@ -595,11 +598,14 @@ class BluetoothSerialBridge(
 
         emitEvent(mapOf("type" to "discoveryState", "scanning" to true))
 
-        // Emit bonded devices immediately so HC-05/HC-06 appears without waiting for inquiry
+        // Emit bonded devices immediately so AgroPulse-BT / HC-05 appears without waiting
         adapter.bondedDevices.orEmpty().forEach { device ->
+            val devName = device.name?.takeIf { it.isNotBlank() } ?: ""
+            val isBleOnly = device.type == BluetoothDevice.DEVICE_TYPE_LE &&
+                !devName.contains("AgroPulse-BT", ignoreCase = true)
             emitDeviceFound(
                 device = device,
-                transport = if (device.type == BluetoothDevice.DEVICE_TYPE_LE) "ble" else "classic",
+                transport = if (isBleOnly) "ble" else "classic",
                 rssi = null
             )
         }
@@ -821,27 +827,44 @@ class BluetoothSerialBridge(
             primary.connect()
             pendingClassicSocket = null
             primary
-        } catch (primaryError: IOException) {
+        } catch (primaryError: Throwable) {
             pendingClassicSocket = null
             try {
                 primary?.close()
             } catch (_: IOException) {
             }
-            // Fallback to RFCOMM channel 1 for HC-05/HC-06 clones with non-standard SDP records
-            val method = device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType)
-            val fallback = method.invoke(device, 1) as BluetoothSocket
-            pendingClassicSocket = fallback
+            var insecure: BluetoothSocket? = null
             try {
-                fallback.connect()
-                fallback
-            } catch (fallbackError: Throwable) {
+                insecure = device.createInsecureRfcommSocketToServiceRecord(SPP_UUID)
+                pendingClassicSocket = insecure
+                insecure.connect()
+                pendingClassicSocket = null
+                insecure
+            } catch (insecureError: Throwable) {
+                pendingClassicSocket = null
                 try {
-                    fallback.close()
+                    insecure?.close()
                 } catch (_: IOException) {
                 }
-                throw fallbackError
-            } finally {
-                pendingClassicSocket = null
+                // Fallback to RFCOMM channel 1 for ESP32 / HC-05 clones with non-standard SDP records
+                val method = device.javaClass.getMethod(
+                    "createRfcommSocket",
+                    Int::class.javaPrimitiveType
+                )
+                val fallback = method.invoke(device, 1) as BluetoothSocket
+                pendingClassicSocket = fallback
+                try {
+                    fallback.connect()
+                    fallback
+                } catch (fallbackError: Throwable) {
+                    try {
+                        fallback.close()
+                    } catch (_: IOException) {
+                    }
+                    throw fallbackError
+                } finally {
+                    pendingClassicSocket = null
+                }
             }
         }
     }
@@ -1200,7 +1223,13 @@ class BluetoothSerialBridge(
 
     private fun emitDataChunk(bytes: ByteArray) {
         val chunk = String(bytes, StandardCharsets.UTF_8)
-        emitEvent(mapOf("type" to "data", "bytes" to chunk))
+        emitEvent(
+            mapOf(
+                "type" to "data",
+                "bytes" to chunk,
+                "rawBytes" to bytes
+            )
+        )
     }
 
     private fun emitEvent(payload: Map<String, Any?>) {

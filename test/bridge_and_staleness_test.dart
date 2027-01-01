@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,6 +11,7 @@ import 'package:greenhouse_iot/core/models/device_endpoint.dart';
 import 'package:greenhouse_iot/core/models/log_entry.dart';
 import 'package:greenhouse_iot/core/models/telemetry_snapshot.dart';
 import 'package:greenhouse_iot/services/storage/settings_repository.dart';
+import 'package:greenhouse_iot/services/transport/bluetooth_serial_transport.dart';
 import 'package:greenhouse_iot/services/transport/greenhouse_transport.dart';
 import 'package:greenhouse_iot/services/transport/wifi_tcp_transport.dart';
 import 'package:greenhouse_iot/state/greenhouse_controller.dart';
@@ -460,5 +462,149 @@ void main() {
     await controller.deleteCustomCrop(controller.customCrops.first.id);
     expect(controller.customCrops, isEmpty);
     expect((await repo.loadCustomCrops()), isEmpty);
+  });
+
+  test(
+      'Controller processes split TCP JSON packets, ignores status/malformed JSON safely, and handles Classic BT AgroPulse-BT chunks',
+      () async {
+    // Part A: Split JSON packets over real WifiTcpTransport + status/malformed safety
+    final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(server.close);
+
+    final clientConnected = Completer<Socket>();
+    final serverSub = server.listen((client) {
+      if (!clientConnected.isCompleted) clientConnected.complete(client);
+    });
+    addTearDown(serverSub.cancel);
+
+    final controller = GreenhouseController(
+      settingsRepository: SettingsRepository(),
+      autoLoadSettings: false,
+    );
+    addTearDown(() async {
+      await controller.disconnect();
+      controller.dispose();
+    });
+
+    await controller.connectWifiBridge('127.0.0.1', server.port);
+    final tcpPeer = await clientConnected.future;
+
+    // 1. Send benign status JSON before Uno boots -> keeps connected, no error
+    tcpPeer.add(utf8.encode('\r\n{"status":"waiting_for_uno"}\r\n'));
+    await tcpPeer.flush();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(controller.connectionStatus, ConnectionStatus.connected);
+    expect(controller.activeErrorCategory, isNull);
+    expect(controller.lastRawPacket, '{"status":"waiting_for_uno"}');
+
+    // 2. Send split JSON telemetry packet across two TCP writes
+    tcpPeer.add(utf8.encode('{"soil1":50,"soil2":52,"tank":67,'));
+    await tcpPeer.flush();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(controller.latestTelemetry, isNull);
+    tcpPeer.add(utf8.encode('"temp":29.2,"hum":62.0,"pump1":0,"pump2":0}\n'));
+    await tcpPeer.flush();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(controller.latestTelemetry, isNotNull);
+    expect(controller.latestTelemetry!.soil1Pct, 50);
+    expect(controller.latestTelemetry!.soil2Pct, 52);
+    expect(controller.latestTelemetry!.tankPct, 67);
+    expect(controller.latestTelemetry!.temperatureC, 29.2);
+    expect(controller.latestTelemetry!.humidityPct, 62.0);
+    expect(controller.latestTelemetry!.pump1On, isFalse);
+    expect(controller.latestTelemetry!.pump2On, isFalse);
+
+    // 3. Single malformed JSON + status packet must NOT wipe valid telemetry or drop link
+    tcpPeer.add(utf8.encode('{"soil1":99, broken\n{"status":"waiting_for_uno"}\n'));
+    await tcpPeer.flush();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(controller.connectionStatus, ConnectionStatus.connected);
+    expect(controller.latestTelemetry!.soil1Pct, 50);
+    expect(controller.latestTelemetry!.soil2Pct, 52);
+
+    // Part B: Classic Bluetooth SPP ("AgroPulse-BT") via BluetoothSerialTransport
+    const btMethod = MethodChannel('com.greenhouse.iot/bluetooth_serial');
+    const btEventName = 'com.greenhouse.iot/bluetooth_events';
+    MockStreamHandlerEventSink? btSink;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockStreamHandler(
+      const EventChannel(btEventName),
+      MockStreamHandler.inline(
+        onListen: (_, sink) => btSink = sink,
+        onCancel: (_) => btSink = null,
+      ),
+    );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(btMethod, (call) async {
+      if (call.method == 'connect') {
+        Future<void>.microtask(() {
+          btSink?.success({
+            'type': 'connectionState',
+            'state': 'connected',
+            'address': '11:22:33:44:55:66',
+            'name': 'AgroPulse-BT',
+            'transport': 'classic',
+          });
+          btSink?.success({
+            'type': 'data',
+            'bytes': '{"soil1":42,"soil2":38,',
+            'rawBytes': utf8.encode('{"soil1":42,"soil2":38,'),
+          });
+          btSink?.success({
+            'type': 'data',
+            'bytes': '"tank":75,"temp":28.0,"hum":60.0,"pump1":1,"pump2":0}\n',
+            'rawBytes': utf8.encode(
+              '"tank":75,"temp":28.0,"hum":60.0,"pump1":1,"pump2":0}\n',
+            ),
+          });
+        });
+        return {'status': 'connected', 'transport': 'classic', 'baudRate': 9600};
+      }
+      if (call.method == 'disconnect') return true;
+      return null;
+    });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(btMethod, null);
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockStreamHandler(const EventChannel(btEventName), null);
+    });
+
+    final btTransport = BluetoothSerialTransport(
+      methodChannel: btMethod,
+      eventChannel: const EventChannel(btEventName),
+    );
+    final btController = GreenhouseController(
+      bluetoothTransport: btTransport,
+      settingsRepository: SettingsRepository(),
+      autoLoadSettings: false,
+    );
+    addTearDown(() async {
+      await btController.disconnect();
+      btController.dispose();
+    });
+
+    const btEndpoint = DeviceEndpoint(
+      id: '11:22:33:44:55:66',
+      name: 'AgroPulse-BT',
+      address: '11:22:33:44:55:66',
+      kind: TransportKind.bluetoothClassic,
+      bonded: true,
+    );
+    expect(btEndpoint.isLikelyArduinoModule, isTrue);
+
+    await btController.connectToDevice(btEndpoint);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(btController.connectionStatus, ConnectionStatus.connected);
+    expect(btController.latestTelemetry, isNotNull);
+    expect(btController.latestTelemetry!.soil1Pct, 42);
+    expect(btController.latestTelemetry!.soil2Pct, 38);
+    expect(btController.latestTelemetry!.tankPct, 75);
+    expect(btController.latestTelemetry!.temperatureC, 28.0);
+    expect(btController.latestTelemetry!.humidityPct, 60.0);
+    expect(btController.latestTelemetry!.pump1On, isTrue);
+    expect(btController.latestTelemetry!.pump2On, isFalse);
   });
 }

@@ -141,6 +141,8 @@ class GreenhouseController extends ChangeNotifier {
   DeviceEndpoint? _lastKnownDevice;
   int? _signalRssi;
   DateTime? _lastUpdatedAt;
+  String? _lastRawPacket;
+  DateTime? _lastRawPacketAt;
   bool _isDemoMode = false;
   bool _isScanning = false;
   bool _isConsoleExpanded = false;
@@ -200,6 +202,8 @@ class GreenhouseController extends ChangeNotifier {
     _latestTelemetry = null;
     _previousTelemetry = null;
     _lastUpdatedAt = null;
+    _lastRawPacket = null;
+    _lastRawPacketAt = null;
     _isTelemetryStale = false;
     _consecutiveMalformedLines = 0;
     _clearOptimisticState();
@@ -222,6 +226,8 @@ class GreenhouseController extends ChangeNotifier {
   DeviceEndpoint? get lastKnownDevice => _lastKnownDevice;
   int? get signalRssi => _signalRssi;
   DateTime? get lastUpdatedAt => _lastUpdatedAt;
+  String? get lastRawPacket => _lastRawPacket;
+  DateTime? get lastRawPacketAt => _lastRawPacketAt;
   bool get isDemoMode => _isDemoMode;
   bool get isScanning => _isScanning;
   bool get isConsoleExpanded => _isConsoleExpanded;
@@ -470,8 +476,11 @@ class GreenhouseController extends ChangeNotifier {
         : '${_connectedDevice!.name} [${_connectedDevice!.kind.name}]';
     final telemetrySummary = _latestTelemetry == null
         ? 'No active telemetry (stale=$_isTelemetryStale)'
-        : 'Soil=${_latestTelemetry!.soilPct}% (raw=${_latestTelemetry!.soilRaw}), '
-            'Tank=${_latestTelemetry!.tankStatus.wireValue} (raw=${_latestTelemetry!.tankRaw}), '
+        : 'Soil1=${_latestTelemetry!.soil1Pct ?? "--"}%, '
+            'Soil2=${_latestTelemetry!.soil2Pct ?? "--"}%, '
+            'Tank=${_latestTelemetry!.tankPct ?? "--"}% (raw=${_latestTelemetry!.tankRaw}), '
+            'Temp=${_latestTelemetry!.temperatureC?.toStringAsFixed(1) ?? "--"}C, '
+            'Hum=${_latestTelemetry!.humidityPct?.toStringAsFixed(1) ?? "--"}%, '
             'P1=${_latestTelemetry!.pump1On ? 1 : 0}, '
             'P2=${_latestTelemetry!.pump2On ? 1 : 0}, '
             'Mode=${_latestTelemetry!.mode.wireValue}';
@@ -688,7 +697,7 @@ class GreenhouseController extends ChangeNotifier {
   void _bindDiscoveryStreams() {
     _discoveryDeviceSub = _bluetoothTransport.discoveredDevices.listen((device) {
       if (_disposed) return;
-      _discoveredMap[device.address] = device;
+      _discoveredMap['${device.kind.name}:${device.address}'] = device;
       notifyListeners();
     });
     _discoveryStateSub = _bluetoothTransport.scanningState.listen((scanning) {
@@ -784,6 +793,21 @@ class GreenhouseController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Populates already-paired Bluetooth Classic / BLE controllers (e.g. AgroPulse-BT)
+  /// without forcing an active inquiry scan.
+  Future<void> loadPairedBluetoothDevices() async {
+    try {
+      final paired = await _bluetoothTransport.getPairedDevices();
+      if (_disposed || paired.isEmpty) return;
+      for (final dev in paired) {
+        _discoveredMap['${dev.kind.name}:${dev.address}'] = dev;
+      }
+      notifyListeners();
+    } catch (_) {
+      // Ignore if permissions are not yet granted; user can tap Scan.
+    }
+  }
+
   /// Checks Android runtime permissions, enables BT if needed, and starts Classic + BLE scan.
   Future<String?> scanForBluetoothDevices() async {
     _lastError = null;
@@ -820,7 +844,7 @@ class GreenhouseController extends ChangeNotifier {
     _discoveredMap.clear();
     final paired = await _bluetoothTransport.getPairedDevices();
     for (final dev in paired) {
-      _discoveredMap[dev.address] = dev;
+      _discoveredMap['${dev.kind.name}:${dev.address}'] = dev;
     }
     _isScanning = true;
     notifyListeners();
@@ -869,8 +893,12 @@ class GreenhouseController extends ChangeNotifier {
     }
     await _teardownActiveTransport(logDisconnect: _connectionStatus.isLinkReady);
     if (_disposed || opId != _connectionOpId) return null;
-    await stopBluetoothScan();
-    if (_disposed || opId != _connectionOpId) return null;
+    if (_isScanning ||
+        endpoint.kind == TransportKind.bluetoothClassic ||
+        endpoint.kind == TransportKind.bluetoothBle) {
+      await stopBluetoothScan();
+      if (_disposed || opId != _connectionOpId) return null;
+    }
 
     _connectedDevice = endpoint;
     _lastKnownDevice = endpoint;
@@ -1279,9 +1307,14 @@ class GreenhouseController extends ChangeNotifier {
 
   void _handleIncomingLine(String line) {
     final now = DateTime.now();
-    _appendSerialEntry(SerialDirection.rx, line);
+    final cleaned = line.replaceAll('\r', '').trim();
+    if (cleaned.isEmpty) return;
 
-    final parsed = TelemetryParser.parse(line, timestamp: now);
+    _lastRawPacket = cleaned;
+    _lastRawPacketAt = now;
+    _appendSerialEntry(SerialDirection.rx, cleaned);
+
+    final parsed = TelemetryParser.parse(cleaned, timestamp: now);
     if (parsed != null) {
       _consecutiveMalformedLines = 0;
       _isSelfHealing = false;
@@ -1290,19 +1323,39 @@ class GreenhouseController extends ChangeNotifier {
       }
 
       var effectiveSnapshot = parsed;
-      if (_optimisticMode != null && _optimisticModeUntil != null) {
-        if (parsed.mode == _optimisticMode ||
+      if (!effectiveSnapshot.hasExplicitMode) {
+        final retainedMode =
+            _optimisticMode ?? _latestTelemetry?.mode ?? ControlMode.auto;
+        effectiveSnapshot = effectiveSnapshot.copyWith(mode: retainedMode);
+        if (_optimisticMode != null) {
+          _optimisticMode = null;
+          _optimisticModeUntil = null;
+          _pendingMode = false;
+        }
+      } else if (_optimisticMode != null && _optimisticModeUntil != null) {
+        if (effectiveSnapshot.mode == _optimisticMode ||
             !now.isBefore(_optimisticModeUntil!)) {
           _optimisticMode = null;
           _optimisticModeUntil = null;
           _pendingMode = false;
         } else {
-          effectiveSnapshot = effectiveSnapshot.copyWith(mode: _optimisticMode!);
+          effectiveSnapshot =
+              effectiveSnapshot.copyWith(mode: _optimisticMode!);
         }
       }
+
+      if (cleaned.startsWith('{') && effectiveSnapshot.hasSoil1) {
+        final p1 = effectiveSnapshot.soil1Pct ?? 0;
+        final derivedStat = p1 < _config.soilStartPct
+            ? SoilStatus.dry
+            : (p1 > _config.soilStopPct ? SoilStatus.wet : SoilStatus.optimal);
+        effectiveSnapshot = effectiveSnapshot.copyWith(soilStatus: derivedStat);
+      }
+
       if (_optimisticPump1 != null && _optimisticPump1Until != null) {
-        if (parsed.isDryRunLocked ||
-            parsed.pump1On == _optimisticPump1 ||
+        if (effectiveSnapshot.isDryRunLocked ||
+            (effectiveSnapshot.hasPump1 &&
+                effectiveSnapshot.pump1On == _optimisticPump1) ||
             !now.isBefore(_optimisticPump1Until!)) {
           _optimisticPump1 = null;
           _optimisticPump1Until = null;
@@ -1313,7 +1366,8 @@ class GreenhouseController extends ChangeNotifier {
         }
       }
       if (_optimisticPump2 != null && _optimisticPump2Until != null) {
-        if (parsed.pump2On == _optimisticPump2 ||
+        if ((effectiveSnapshot.hasPump2 &&
+                effectiveSnapshot.pump2On == _optimisticPump2) ||
             !now.isBefore(_optimisticPump2Until!)) {
           _optimisticPump2 = null;
           _optimisticPump2Until = null;
@@ -1328,23 +1382,29 @@ class GreenhouseController extends ChangeNotifier {
       _latestTelemetry = effectiveSnapshot;
       _lastUpdatedAt = now;
       _isTelemetryStale = false;
-      _pushHistory(_soilHistory, effectiveSnapshot.soilPct);
-      _pushHistory(_tankHistory, effectiveSnapshot.tankRaw);
-      unawaited(
-        _historyRepository.recordSnapshot(
-          effectiveSnapshot,
-          previous: _previousTelemetry,
-        ),
-      );
+      if (effectiveSnapshot.hasSoil1) {
+        _pushHistory(_soilHistory, effectiveSnapshot.soilPct);
+      }
+      if (effectiveSnapshot.hasTank) {
+        _pushHistory(_tankHistory, effectiveSnapshot.tankRaw);
+      }
+      if (effectiveSnapshot.hasSoil1 || effectiveSnapshot.hasTank) {
+        unawaited(
+          _historyRepository.recordSnapshot(
+            effectiveSnapshot,
+            previous: _previousTelemetry,
+          ),
+        );
+      }
       _recordStateTransitionEvents(_previousTelemetry, effectiveSnapshot);
       notifyListeners();
       return;
     }
 
-    if (line.startsWith('ACK:')) {
+    if (cleaned.startsWith('ACK:')) {
       _consecutiveMalformedLines = 0;
       _isSelfHealing = false;
-      final ackBody = line.substring(4).trim();
+      final ackBody = cleaned.substring(4).trim();
       if (ackBody.startsWith('MODE=')) {
         _pendingMode = false;
         final ackMode = ControlMode.fromWire(ackBody.substring('MODE='.length));
@@ -1389,9 +1449,9 @@ class GreenhouseController extends ChangeNotifier {
       return;
     }
 
-    if (line.startsWith('ERR:')) {
+    if (cleaned.startsWith('ERR:')) {
       _consecutiveMalformedLines = 0;
-      final errCode = line.substring(4).trim();
+      final errCode = cleaned.substring(4).trim();
       if (errCode == 'DRY_RUN_LOCKOUT') {
         _pendingPump1 = false;
         _optimisticPump1 = null;
@@ -1422,13 +1482,18 @@ class GreenhouseController extends ChangeNotifier {
       return;
     }
 
-    if (line.trim().isNotEmpty) {
-      _consecutiveMalformedLines++;
-      if (_consecutiveMalformedLines >= 3) {
-        _consecutiveMalformedLines = 0;
-        _triggerSelfHeal(AgroErrorCategory.malformedFrame);
-      }
+    if (TelemetryParser.isStatusJson(cleaned) ||
+        !TelemetryParser.looksLikeTelemetryAttempt(cleaned)) {
+      notifyListeners();
+      return;
     }
+
+    _consecutiveMalformedLines++;
+    if (_consecutiveMalformedLines >= 3) {
+      _consecutiveMalformedLines = 0;
+      _triggerSelfHeal(AgroErrorCategory.malformedFrame);
+    }
+    notifyListeners();
   }
 
   void _recordAckActivity(String ackBody) {

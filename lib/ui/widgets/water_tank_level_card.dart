@@ -60,7 +60,7 @@ class _WaterTankLevelCardState extends State<WaterTankLevelCard>
     final l10n = AppLocalizations.of(context);
     final tokens = AgroThemeTokens.of(context);
     final snapshot = widget.telemetry;
-    final tankStatus = snapshot?.tankStatus;
+    final tankStatus = snapshot?.tankStatusOrNull;
     final targetRatio = snapshot?.tankFillRatio ?? 0.0;
     final isRefilling = snapshot?.pump2On ?? false;
 
@@ -77,7 +77,7 @@ class _WaterTankLevelCardState extends State<WaterTankLevelCard>
       TankLevelStatus.low => l10n.tankBadgeLow,
       TankLevelStatus.medium => l10n.tankBadgeMedium,
       TankLevelStatus.full => l10n.tankBadgeFull,
-      null => l10n.badgeOffline,
+      null => snapshot == null ? l10n.badgeOffline : '--',
     };
 
     return Card(
@@ -154,7 +154,7 @@ class _WaterTankLevelCardState extends State<WaterTankLevelCard>
                             amberColor: tokens.amber,
                             emeraldColor: tokens.emerald,
                             isRefilling: isRefilling,
-                            hasData: snapshot != null,
+                            hasData: snapshot?.hasTank ?? false,
                             lowLimitRatio:
                                 (widget.config.tankLowRaw / 750.0).clamp(0.05, 0.9),
                             fullLimitRatio: (widget.config.tankFullRaw / 750.0)
@@ -176,11 +176,15 @@ class _WaterTankLevelCardState extends State<WaterTankLevelCard>
                                   child: Text(
                                     snapshot == null
                                         ? '--%'
-                                        : '${(animatedFill * 100).round()}%',
+                                        : (snapshot.tankPct == null
+                                            ? '--'
+                                            : '${(animatedFill * 100).round()}%'),
                                     style: TextStyle(
                                       fontSize: 28,
                                       fontWeight: FontWeight.w800,
-                                      color: tokens.textPrimary,
+                                      color: snapshot?.tankPct == null
+                                          ? tokens.textMuted
+                                          : tokens.textPrimary,
                                       fontFeatures: const [
                                         FontFeature.tabularFigures(),
                                       ],

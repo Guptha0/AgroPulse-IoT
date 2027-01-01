@@ -23,8 +23,10 @@ class SoilMoistureGaugeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = AgroThemeTokens.of(context);
-    final pct = telemetry?.soilPct ?? 0;
-    final status = telemetry?.soilStatus;
+    final soil1Pct = telemetry?.soil1Pct;
+    final soil2Pct = telemetry?.soil2Pct;
+    final pct = soil1Pct ?? 0;
+    final status = telemetry?.soilStatusOrNull;
 
     final statusColor = switch (status) {
       SoilStatus.dry => tokens.amber,
@@ -37,7 +39,7 @@ class SoilMoistureGaugeCard extends StatelessWidget {
       SoilStatus.dry => l10n.soilBadgeDry,
       SoilStatus.optimal => l10n.soilBadgeOptimal,
       SoilStatus.wet => l10n.soilBadgeWet,
-      null => l10n.badgeOffline,
+      null => telemetry == null ? l10n.badgeOffline : '--',
     };
 
     return Card(
@@ -110,20 +112,22 @@ class SoilMoistureGaugeCard extends StatelessWidget {
                         tipDotColor: tokens.textPrimary,
                         startThresholdPct: config.soilStartPct,
                         stopThresholdPct: config.soilStopPct,
-                        hasData: telemetry != null,
+                        hasData: soil1Pct != null,
                       ),
                       child: Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              telemetry == null
-                                  ? '--%'
+                              soil1Pct == null
+                                  ? '--'
                                   : '${animatedPct.round()}%',
                               style: TextStyle(
                                 fontSize: 36,
                                 fontWeight: FontWeight.w800,
-                                color: tokens.textPrimary,
+                                color: soil1Pct == null
+                                    ? tokens.textMuted
+                                    : tokens.textPrimary,
                                 fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
@@ -144,6 +148,31 @@ class SoilMoistureGaugeCard extends StatelessWidget {
                   );
                 },
               ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              key: const Key('soil_dual_readings_row'),
+              children: [
+                Expanded(
+                  child: _SoilSensorChip(
+                    key: const Key('soil1_reading_tile'),
+                    label: l10n.soil1Label,
+                    pct: soil1Pct,
+                    config: config,
+                    tokens: tokens,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _SoilSensorChip(
+                    key: const Key('soil2_reading_tile'),
+                    label: l10n.soil2Label,
+                    pct: soil2Pct,
+                    config: config,
+                    tokens: tokens,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             Container(
@@ -182,6 +211,73 @@ class SoilMoistureGaugeCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _SoilSensorChip extends StatelessWidget {
+  const _SoilSensorChip({
+    super.key,
+    required this.label,
+    required this.pct,
+    required this.config,
+    required this.tokens,
+  });
+
+  final String label;
+  final int? pct;
+  final ThresholdConfig config;
+  final AgroThemeTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color accent;
+    if (pct == null) {
+      accent = tokens.textMuted;
+    } else if (pct! < config.soilStartPct) {
+      accent = tokens.amber;
+    } else if (pct! > config.soilStopPct) {
+      accent = tokens.waterBlue;
+    } else {
+      accent = tokens.emerald;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: pct != null ? accent.withValues(alpha: 0.45) : tokens.border,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: tokens.textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            pct == null ? '--' : '$pct%',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: pct == null ? tokens.textMuted : accent,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
       ),
     );
   }

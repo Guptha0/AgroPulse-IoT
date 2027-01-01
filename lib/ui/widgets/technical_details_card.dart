@@ -12,10 +12,14 @@ class TechnicalDetailsCard extends StatelessWidget {
     super.key,
     required this.telemetry,
     required this.config,
+    this.lastRawPacket,
+    this.lastRawPacketAt,
   });
 
   final TelemetrySnapshot? telemetry;
   final ThresholdConfig config;
+  final String? lastRawPacket;
+  final DateTime? lastRawPacketAt;
 
   @override
   Widget build(BuildContext context) {
@@ -47,13 +51,46 @@ class TechnicalDetailsCard extends StatelessWidget {
             const SizedBox(height: 12),
             _DetailRow(
               label: l10n.soilRawLabel,
-              value: telemetry == null ? '---' : '${telemetry!.soilRaw} / 1023',
+              value: telemetry == null
+                  ? '---'
+                  : (telemetry!.hasSoilRaw
+                      ? '${telemetry!.soilRaw} / 1023'
+                      : (telemetry!.soil1Pct != null
+                          ? '${telemetry!.soil1Pct}% (JSON)'
+                          : '--')),
+            ),
+            const SizedBox(height: 8),
+            _DetailRow(
+              label: l10n.soil2Label,
+              value: telemetry?.soil2Pct != null
+                  ? '${telemetry!.soil2Pct}%'
+                  : '--',
             ),
             const SizedBox(height: 8),
             _DetailRow(
               label: l10n.tankRawLabel,
-              value: telemetry == null ? '---' : '${telemetry!.tankRaw} / 1023',
+              value: telemetry == null
+                  ? '---'
+                  : (telemetry!.hasTankRaw
+                      ? '${telemetry!.tankRaw} / 1023'
+                      : (telemetry!.tankPct != null
+                          ? '${telemetry!.tankPct}% (JSON)'
+                          : '--')),
             ),
+            const SizedBox(height: 8),
+            _DetailRow(
+              label: '${l10n.temperatureTitle} / ${l10n.humidityTitle}',
+              value:
+                  '${telemetry?.temperatureC != null ? '${telemetry!.temperatureC!.toStringAsFixed(1)} °C' : '--'}  ·  '
+                  '${telemetry?.humidityPct != null ? '${telemetry!.humidityPct!.toStringAsFixed(1)} %' : '--'}',
+            ),
+            if (lastRawPacket != null) ...[
+              const SizedBox(height: 8),
+              _DetailRow(
+                label: l10n.liveDebugLabel,
+                value: lastRawPacket!,
+              ),
+            ],
             const SizedBox(height: 8),
             _DetailRow(
               label: l10n.hysteresisBandLabel,

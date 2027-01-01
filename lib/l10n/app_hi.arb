@@ -793,5 +793,11 @@
   "cropMaizeD3Name": "दाना न भरना / मंजर सूखना",
   "cropMaizeD3Symptoms": "भुट्टे के सिरे पर दाने खाली रह जाना व सूखा मंजर",
   "cropMaizeD3Cause": "परागण के महत्वपूर्ण सप्ताह में मिट्टी अत्यधिक सूख जाना",
-  "cropMaizeD3Remedy": "मंजर व रेशे निकलते समय सख्ती से 45–75% ऑटो सिंचाई चालू रखें"
+  "cropMaizeD3Remedy": "मंजर व रेशे निकलते समय सख्ती से 45–75% ऑटो सिंचाई चालू रखें",
+  "soil1Label": "मिट्टी 1",
+  "soil2Label": "मिट्टी 2",
+  "temperatureTitle": "तापमान",
+  "humidityTitle": "आर्द्रता",
+  "liveDebugLabel": "अंतिम पैकेट",
+  "waitingJsonPacket": "टेलीमेट्री पैकेट की प्रतीक्षा है..."
 }

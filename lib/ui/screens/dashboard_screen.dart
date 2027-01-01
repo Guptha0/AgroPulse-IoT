@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/greenhouse_controller.dart';
+import '../widgets/climate_telemetry_card.dart';
 import '../widgets/device_scanner_sheet.dart';
 import '../widgets/dry_run_alert_banner.dart';
 import '../widgets/error_help_sheet.dart';
@@ -100,6 +101,8 @@ class DashboardScreen extends StatelessWidget {
           },
         ),
         const SizedBox(height: 14),
+        ClimateTelemetryCard(telemetry: telemetry),
+        const SizedBox(height: 14),
         PumpControlCard(controller: controller),
         const SizedBox(height: 14),
         TelemetryHistoryCard(controller: controller),
@@ -107,6 +110,8 @@ class DashboardScreen extends StatelessWidget {
         TechnicalDetailsCard(
           telemetry: telemetry,
           config: controller.config,
+          lastRawPacket: controller.lastRawPacket,
+          lastRawPacketAt: controller.lastRawPacketAt,
         ),
       ],
     );

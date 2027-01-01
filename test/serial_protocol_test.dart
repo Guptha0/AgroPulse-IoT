@@ -58,6 +58,89 @@ void main() {
         isNull,
       );
     });
+
+    test('parses dual-soil ESP-32S JSON payloads cleanly', () {
+      const json1 =
+          '{"soil1":50,"soil2":52,"tank":67,"temp":29.2,"hum":62.0,"pump1":0,"pump2":0}';
+      final snap1 = TelemetryParser.parse(json1);
+      expect(snap1, isNotNull);
+      expect(snap1!.soil1Pct, 50);
+      expect(snap1.soilPct, 50);
+      expect(snap1.soil2Pct, 52);
+      expect(snap1.tankPct, 67);
+      expect(snap1.tankFillRatio, closeTo(0.67, 0.001));
+      expect(snap1.temperatureC, 29.2);
+      expect(snap1.humidityPct, 62.0);
+      expect(snap1.pump1On, isFalse);
+      expect(snap1.pump2On, isFalse);
+      expect(snap1.isDryRunLocked, isFalse);
+
+      const json2 =
+          '{"soil1":45,"soil2":41,"tank":70,"temp":28.4,"hum":61.5,"pump1":0,"pump2":0}';
+      final snap2 = TelemetryParser.parse(json2)!;
+      expect(snap2.soil1Pct, 45);
+      expect(snap2.soil2Pct, 41);
+      expect(snap2.tankPct, 70);
+      expect(snap2.temperatureC, 28.4);
+      expect(snap2.humidityPct, 61.5);
+    });
+
+    test('falls back from soil1 to soil and marks soil2 null when absent', () {
+      const singleSoilA =
+          '{"soil":48,"tank":70,"temp":28.5,"hum":61.0,"pump1":0,"pump2":0}';
+      final snapA = TelemetryParser.parse(singleSoilA);
+      expect(snapA, isNotNull);
+      expect(snapA!.soil1Pct, 48);
+      expect(snapA.soil2Pct, isNull);
+      expect(snapA.tankPct, 70);
+      expect(snapA.temperatureC, 28.5);
+      expect(snapA.humidityPct, 61.0);
+      expect(snapA.pump1On, isFalse);
+      expect(snapA.pump2On, isFalse);
+
+      const singleSoilB =
+          '{"soil":48,"tank":65,"temp":29.0,"hum":60.0,"pump1":1,"pump2":0}';
+      final snapB = TelemetryParser.parse(singleSoilB)!;
+      expect(snapB.soil1Pct, 48);
+      expect(snapB.soil2Pct, isNull);
+      expect(snapB.tankPct, 65);
+      expect(snapB.temperatureC, 29.0);
+      expect(snapB.humidityPct, 60.0);
+      expect(snapB.pump1On, isTrue);
+      expect(snapB.pump2On, isFalse);
+    });
+
+    test('parses numeric strings, booleans, ON/OFF and ignores status/malformed JSON',
+        () {
+      const mixed =
+          '  {"soil1":"42","soil2":"38.4","tank":"75","temp":"28.0","hum":"60.0","pump1":"ON","pump2":true} \r ';
+      final snap = TelemetryParser.parse(mixed)!;
+      expect(snap.soil1Pct, 42);
+      expect(snap.soil2Pct, 38);
+      expect(snap.tankPct, 75);
+      expect(snap.temperatureC, 28.0);
+      expect(snap.humidityPct, 60.0);
+      expect(snap.pump1On, isTrue);
+      expect(snap.pump2On, isTrue);
+
+      expect(TelemetryParser.parse('{"status":"waiting_for_uno"}'), isNull);
+      expect(TelemetryParser.isStatusJson('{"status":"waiting_for_uno"}'), isTrue);
+      expect(TelemetryParser.parse('{"soil1":50, broken'), isNull);
+      expect(TelemetryParser.parse('[Wi-Fi] connected'), isNull);
+    });
+
+    test('LineFramingDecoder.addBytes buffers split UTF-8 byte chunks until newline',
+        () {
+      final decoder = LineFramingDecoder();
+      expect(decoder.addBytes('{"soil1":50,"soil2":52,'.codeUnits), isEmpty);
+      expect(
+        decoder.addBytes('"tank":67,"temp":29.2,"hum":62.0,"pump1":0,"pump2":0}\r\n   \r\n[DBG] ok\n'.codeUnits),
+        equals([
+          '{"soil1":50,"soil2":52,"tank":67,"temp":29.2,"hum":62.0,"pump1":0,"pump2":0}',
+          '[DBG] ok',
+        ]),
+      );
+    });
   });
 
   group('CommandEncoder & ThresholdConfig', () {

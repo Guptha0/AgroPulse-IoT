@@ -98,6 +98,13 @@ class _DeviceScannerSheetState extends State<DeviceScannerSheet> {
     _provSsidController = TextEditingController();
     _provPassController = TextEditingController();
     _mqttUseTls = mqtt.useTls;
+    if (widget.mode == ScannerSheetMode.bluetooth) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          controller.loadPairedBluetoothDevices();
+        }
+      });
+    }
   }
 
   @override

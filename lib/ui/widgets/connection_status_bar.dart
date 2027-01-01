@@ -23,6 +23,7 @@ class ConnectionStatusBar extends StatefulWidget {
 
 class _ConnectionStatusBarState extends State<ConnectionStatusBar> {
   Timer? _ageTimer;
+  bool _rawDebugExpanded = false;
 
   @override
   void initState() {
@@ -571,6 +572,72 @@ class _ConnectionStatusBarState extends State<ConnectionStatusBar> {
                       const SizedBox(width: 6),
                     ],
                   ],
+                ),
+              ),
+            ],
+            if (status == ConnectionStatus.connected ||
+                (c.lastRawPacket != null &&
+                    c.lastRawPacket!.trimLeft().startsWith('{'))) ...[
+              const SizedBox(height: 6),
+              InkWell(
+                key: const Key('live_raw_debug_strip'),
+                borderRadius: BorderRadius.circular(8),
+                onTap: () =>
+                    setState(() => _rawDebugExpanded = !_rawDebugExpanded),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tokens.terminalBg,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: tokens.border),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: _rawDebugExpanded
+                        ? CrossAxisAlignment.start
+                        : CrossAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.terminal_rounded,
+                        size: 12,
+                        color: c.lastRawPacket != null
+                            ? tokens.emerald
+                            : tokens.textMuted,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        c.lastRawPacketAt == null
+                            ? '--:--:--'
+                            : DateFormat('HH:mm:ss', localeCode)
+                                .format(c.lastRawPacketAt!),
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.textMuted,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          c.lastRawPacket ?? l10n.waitingJsonPacket,
+                          maxLines: _rawDebugExpanded ? 4 : 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 10.5,
+                            color: c.lastRawPacket != null
+                                ? tokens.textPrimary
+                                : tokens.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
